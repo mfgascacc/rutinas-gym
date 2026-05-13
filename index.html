@@ -3,667 +3,915 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Rutinas Gym — Principiante 5 Días</title>
+  <title>Rutina Gym — Mafe 🌸</title>
   <style>
+    @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
+
     :root {
-      --bg: #0f0f13; --bg2: #1a1a24; --card: #1e1e2e; --border: #2e2e42;
-      --blue: #4f8ef7; --blue2: #3a6fd8; --pink: #f74f9e; --pink2: #d83a7a;
-      --green: #4fdb8e; --yellow: #f7c94f; --red: #f74f4f; --orange: #fb923c;
-      --text: #e8e8f0; --muted: #888899; --radius: 12px;
+      --bg:       #f4f0fb;
+      --bg2:      #ede7f6;
+      --bg3:      #e8e0f4;
+      --card:     #ffffff;
+      --border:   #d8ceed;
+      --lila:     #9c7bb5;
+      --lila2:    #b39ddb;
+      --lila3:    #7c559a;
+      --lila-xlt: #f3effe;
+      --lila-lt:  #e8ddf8;
+      --gray:     #f0edf7;
+      --text:     #3d3356;
+      --muted:    #9585b0;
+      --green:    #7cb98e;
+      --green-lt: #eaf6ee;
+      --red:      #d47878;
+      --red-lt:   #fdeaea;
+      --yellow:   #c4a84f;
+      --yellow-lt:#fffbe6;
+      --orange:   #c48a5a;
+      --orange-lt:#fff4eb;
+      --radius:   16px;
+      --shadow:   0 2px 16px #b39ddb22;
+      --shadow-lg:0 6px 32px #b39ddb33;
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { background: var(--bg); color: var(--text); font-family: 'Segoe UI', system-ui, sans-serif; min-height: 100vh; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Nunito', 'Segoe UI', system-ui, sans-serif;
+      min-height: 100vh;
+    }
 
-    header { background: linear-gradient(135deg,#1a1a2e,#16213e,#0f3460); padding: 32px 24px 24px; text-align: center; border-bottom: 1px solid var(--border); }
-    header h1 { font-size: 2rem; font-weight: 800; }
-    header h1 .blue { color: var(--blue); } header h1 .pink { color: var(--pink); }
-    header p.sub { color: var(--muted); margin-top: 6px; font-size: .88rem; }
-    .alert { background:#2a1a1a; border:1px solid #f74f4f55; border-radius:var(--radius); padding:12px 18px; margin:14px auto; max-width:700px; font-size:.8rem; color:#f79999; display:flex; gap:10px; }
+    /* ── HEADER ── */
+    header {
+      background: linear-gradient(135deg, #c9b8e8 0%, #ddd0f5 40%, #f0e8ff 100%);
+      padding: 36px 24px 28px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+    header::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(circle at 80% 20%, #ffffff44 0%, transparent 60%);
+    }
+    .header-badge {
+      display: inline-block;
+      background: #ffffff66;
+      border: 1px solid #ffffff99;
+      border-radius: 50px;
+      padding: 4px 16px;
+      font-size: .78rem;
+      font-weight: 700;
+      color: var(--lila3);
+      letter-spacing: .8px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    header h1 {
+      font-size: 2.4rem;
+      font-weight: 900;
+      color: var(--lila3);
+      letter-spacing: -1px;
+    }
+    header h1 .name { color: #5c3d8a; }
+    header p.sub {
+      color: #7c6599;
+      margin-top: 6px;
+      font-size: .88rem;
+      font-weight: 600;
+    }
+    .stats-row {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 18px;
+      flex-wrap: wrap;
+    }
+    .stat-pill {
+      background: #ffffff77;
+      border: 1px solid #ffffff99;
+      border-radius: 50px;
+      padding: 6px 16px;
+      font-size: .8rem;
+      font-weight: 700;
+      color: var(--lila3);
+    }
+    .alert-med {
+      background: #fff0f0;
+      border: 1px solid #f0c0c0;
+      border-radius: 12px;
+      padding: 10px 16px;
+      margin: 14px auto 0;
+      max-width: 680px;
+      font-size: .78rem;
+      color: #a05050;
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+      text-align: left;
+    }
 
-    .tabs { display:flex; justify-content:center; gap:12px; padding:24px 16px 0; flex-wrap:wrap; }
-    .tab-btn { padding:12px 28px; border-radius:50px; border:2px solid transparent; font-size:.95rem; font-weight:700; cursor:pointer; transition:all .2s; }
-    .tab-btn.male { color:var(--blue); border-color:var(--blue); background:transparent; }
-    .tab-btn.male.active { background:var(--blue); color:#fff; }
-    .tab-btn.female { color:var(--pink); border-color:var(--pink); background:transparent; }
-    .tab-btn.female.active { background:var(--pink); color:#fff; }
+    /* ── MAIN LAYOUT ── */
+    .main { max-width: 1140px; margin: 0 auto; padding: 28px 16px 60px; }
 
-    .content { display:none; padding:24px 16px 48px; max-width:1200px; margin:0 auto; }
-    .content.active { display:block; }
+    /* ── METHOD BANNER ── */
+    .method-banner {
+      background: var(--lila-lt);
+      border: 1px solid var(--lila2);
+      border-radius: var(--radius);
+      padding: 14px 20px;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: .84rem;
+      color: var(--lila3);
+      font-weight: 600;
+    }
+    .method-banner .mb-icon { font-size: 1.4rem; }
+    .method-banner span { color: var(--muted); font-weight: 500; }
 
-    .profile-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(145px,1fr)); gap:10px; margin-bottom:22px; }
-    .profile-card { background:var(--card); border:1px solid var(--border); border-radius:var(--radius); padding:14px; text-align:center; }
-    .profile-card .lbl { font-size:.7rem; color:var(--muted); text-transform:uppercase; letter-spacing:1px; }
-    .profile-card .val { font-size:1.4rem; font-weight:800; margin-top:4px; }
-    .mc { color:var(--blue); } .fc { color:var(--pink); }
+    /* ── SECTION TITLE ── */
+    .sec-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--lila3);
+      margin: 28px 0 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .sec-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
 
-    .sec-title { font-size:1rem; font-weight:700; margin:26px 0 10px; display:flex; align-items:center; gap:8px; }
-    .sec-title::after { content:''; flex:1; height:1px; background:var(--border); }
+    /* ── WEEK GRID ── */
+    .week-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    @media(max-width:700px){ .week-grid { grid-template-columns: repeat(4,1fr); } }
+    @media(max-width:420px){ .week-grid { grid-template-columns: repeat(3,1fr); } }
 
-    .week-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(135px,1fr)); gap:10px; margin-bottom:14px; }
-    .day-card { background:var(--card); border:2px solid var(--border); border-radius:var(--radius); padding:13px; text-align:center; cursor:pointer; transition:all .2s; user-select:none; }
-    .day-card:not(.rest):hover { transform:translateY(-3px); box-shadow:0 6px 20px #0007; }
-    .day-card.rest { opacity:.4; cursor:default; }
-    .day-card .dn { font-size:.7rem; color:var(--muted); text-transform:uppercase; letter-spacing:1px; }
-    .day-card .df { font-size:.85rem; font-weight:700; margin-top:5px; line-height:1.3; }
-    .day-card .db { display:inline-block; margin-top:7px; padding:2px 9px; border-radius:20px; font-size:.66rem; font-weight:700; }
-    .day-card .kcal { font-size:.68rem; color:var(--orange); margin-top:4px; font-weight:600; }
-    .day-card.active-day.male-day { border-color:var(--blue); background:#1a2a4a; transform:translateY(-3px); }
-    .day-card.active-day.female-day { border-color:var(--pink); background:#2a1a2a; transform:translateY(-3px); }
+    .day-card {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 10px;
+      text-align: center;
+      cursor: pointer;
+      transition: all .2s;
+      box-shadow: var(--shadow);
+      user-select: none;
+    }
+    .day-card:not(.rest):hover {
+      border-color: var(--lila2);
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-lg);
+    }
+    .day-card.rest { opacity: .5; cursor: default; background: var(--gray); }
+    .day-card.active {
+      border-color: var(--lila);
+      background: var(--lila-xlt);
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-lg);
+    }
+    .dc-num { font-size: .68rem; color: var(--muted); text-transform: uppercase; letter-spacing: .8px; font-weight: 700; }
+    .dc-name { font-size: .82rem; font-weight: 800; color: var(--text); margin-top: 5px; line-height: 1.2; }
+    .dc-badge {
+      display: inline-block; margin-top: 7px;
+      padding: 2px 9px; border-radius: 20px;
+      font-size: .64rem; font-weight: 800; text-transform: uppercase;
+    }
+    .dc-kcal { font-size: .66rem; color: var(--orange); font-weight: 700; margin-top: 4px; }
 
-    .bp{background:#1a2a4a;color:var(--blue)} .bpu{background:#1a3a2a;color:var(--green)}
-    .bl{background:#2a1a3a;color:#c084fc} .bc{background:#3a2a1a;color:var(--yellow)}
-    .bf{background:#2a2a1a;color:var(--orange)} .br{background:#1a1a1a;color:var(--muted)}
-    .bg{background:#2a1a2a;color:var(--pink)} .bu{background:#1a2a3a;color:#67e8f9}
+    .b-glutes { background: #f0e6ff; color: #7c3fa8; }
+    .b-pull   { background: #e6f4ef; color: #2e7d52; }
+    .b-full   { background: #fff4e6; color: #a05a20; }
+    .b-legs   { background: #eeeaff; color: #5040a0; }
+    .b-max    { background: #ffe6f5; color: #a03070; }
+    .b-rest   { background: #f0edf7; color: #9585b0; }
 
-    .click-hint { display:flex; align-items:center; gap:10px; background:var(--bg2); border:1px dashed var(--border); border-radius:var(--radius); padding:16px; margin-bottom:18px; color:var(--muted); font-size:.86rem; }
-    .click-hint.hidden { display:none; }
+    /* ── HINT ── */
+    .hint {
+      display: flex; align-items: center; gap: 12px;
+      background: var(--card); border: 1.5px dashed var(--border);
+      border-radius: var(--radius); padding: 18px 20px;
+      color: var(--muted); font-size: .86rem; font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .hint.hidden { display: none; }
 
-    .day-detail { display:none; animation:fs .25s ease; }
-    .day-detail.visible { display:block; }
-    @keyframes fs { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
+    /* ── DAY DETAIL ── */
+    .day-detail { display: none; animation: fsin .25s ease; }
+    .day-detail.visible { display: block; }
+    @keyframes fsin { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
 
-    .detail-hdr { display:flex; align-items:center; gap:12px; background:var(--bg2); border:1px solid var(--border); border-radius:var(--radius); padding:14px 18px; margin-bottom:16px; flex-wrap:wrap; }
-    .detail-hdr h2 { font-size:1rem; font-weight:800; flex:1; }
-    .kcal-badge { background:#2a1a0a; color:var(--orange); border:1px solid #fb923c44; padding:4px 12px; border-radius:20px; font-size:.76rem; font-weight:700; }
-    .close-btn { background:#ffffff15; border:none; color:var(--muted); cursor:pointer; padding:5px 12px; border-radius:8px; font-size:.78rem; transition:all .15s; }
-    .close-btn:hover { background:#ffffff25; color:var(--text); }
+    .detail-header {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin-bottom: 16px;
+      display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+      box-shadow: var(--shadow);
+    }
+    .detail-header h2 { font-size: 1.05rem; font-weight: 900; flex: 1; color: var(--text); }
+    .kcal-chip {
+      background: var(--orange-lt); color: var(--orange);
+      border: 1px solid #f0c898; padding: 4px 12px;
+      border-radius: 20px; font-size: .75rem; font-weight: 800;
+    }
+    .close-btn {
+      background: var(--bg3); border: 1px solid var(--border);
+      color: var(--muted); cursor: pointer; padding: 5px 12px;
+      border-radius: 8px; font-size: .78rem; font-weight: 700;
+      transition: all .15s; font-family: inherit;
+    }
+    .close-btn:hover { background: var(--lila-lt); color: var(--lila3); }
 
-    /* WARMUP */
-    .warmup-box { background:var(--bg2); border:1px solid #f7c94f33; border-radius:var(--radius); padding:16px; margin-bottom:18px; }
-    .warmup-box h3 { color:var(--yellow); font-size:.88rem; margin-bottom:10px; }
-    .warmup-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:7px; }
-    .wi { display:flex; align-items:flex-start; gap:8px; font-size:.8rem; }
-    .wt { background:#f7c94f22; color:var(--yellow); padding:2px 7px; border-radius:6px; font-weight:700; white-space:nowrap; font-size:.74rem; flex-shrink:0; }
+    /* ── WARMUP ── */
+    .warmup-box {
+      background: var(--yellow-lt);
+      border: 1.5px solid #e8d898;
+      border-radius: var(--radius);
+      padding: 18px 20px; margin-bottom: 18px;
+    }
+    .warmup-box h3 { color: var(--yellow); font-size: .9rem; font-weight: 800; margin-bottom: 12px; }
+    .wm-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap: 8px; }
+    .wi { display: flex; align-items: flex-start; gap: 8px; font-size: .8rem; color: var(--text); }
+    .wt {
+      background: #f5e898; color: #8a7020;
+      padding: 2px 8px; border-radius: 6px;
+      font-weight: 800; white-space: nowrap; font-size: .72rem; flex-shrink: 0;
+    }
 
-    /* SUPERSET GROUPS */
-    .ss-group { margin-bottom:14px; border-radius:var(--radius); overflow:hidden; border:1px solid var(--border); }
-    .ss-header { padding:8px 14px; font-size:.76rem; font-weight:800; text-transform:uppercase; letter-spacing:.8px; display:flex; align-items:center; gap:10px; }
-    .ss-header.pink  { background:#2a1028; color:var(--pink); border-bottom:1px solid #f74f9e33; }
-    .ss-header.blue  { background:#101a2a; color:var(--blue); border-bottom:1px solid #4f8ef733; }
-    .ss-header.green { background:#0a1a14; color:var(--green); border-bottom:1px solid #4fdb8e33; }
-    .ss-header.orange{ background:#1a140a; color:var(--orange); border-bottom:1px solid #fb923c33; }
-    .ss-header.purple{ background:#18102a; color:#c084fc; border-bottom:1px solid #c084fc33; }
-    .ss-header.yellow{ background:#1a1508; color:var(--yellow); border-bottom:1px solid #f7c94f33; }
-    .ss-tag { font-size:.66rem; background:#ffffff15; padding:2px 8px; border-radius:10px; font-weight:600; }
-    .ss-rest { margin-left:auto; font-size:.7rem; opacity:.7; }
+    /* ── SUPERSET GROUPS ── */
+    .ss-group {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden; margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+    .ss-hdr {
+      padding: 9px 16px; font-size: .76rem; font-weight: 900;
+      text-transform: uppercase; letter-spacing: .6px;
+      display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    }
+    .ss-hdr.lila  { background: var(--lila-lt); color: var(--lila3); border-bottom: 1.5px solid var(--lila-lt); }
+    .ss-hdr.green { background: var(--green-lt); color: #2e6b3e; border-bottom: 1.5px solid #c8e8d0; }
+    .ss-hdr.soft  { background: #fdf0ff; color: #7a40a0; border-bottom: 1.5px solid #e8cff5; }
+    .ss-hdr.peach { background: var(--orange-lt); color: var(--orange); border-bottom: 1.5px solid #f0d0a8; }
+    .ss-hdr.yellow{ background: var(--yellow-lt); color: var(--yellow); border-bottom: 1.5px solid #e8d080; }
+    .ss-tag {
+      background: #ffffff88; padding: 2px 9px; border-radius: 10px;
+      font-size: .66rem; font-weight: 700;
+    }
+    .ss-rest { margin-left: auto; font-size: .68rem; opacity: .75; font-weight: 600; }
 
-    .ex-table { width:100%; border-collapse:collapse; background:var(--card); }
-    .ex-table td { padding:10px 12px; border-top:1px solid var(--border); font-size:.82rem; vertical-align:top; }
-    .ex-table tr:hover td { background:#ffffff06; }
-    .ex-num { width:26px; height:26px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; font-weight:800; font-size:.74rem; }
-    .ex-name { font-weight:700; font-size:.86rem; }
-    .yt { display:inline-flex; align-items:center; gap:3px; margin-top:4px; font-size:.71rem; color:#fff; background:#cc0000; padding:2px 7px; border-radius:4px; text-decoration:none; }
-    .yt:hover { opacity:.82; }
-    .yt svg { width:9px; height:9px; fill:#fff; }
-    .bs { background:#1a2a4a; color:var(--blue); padding:3px 9px; border-radius:20px; font-weight:700; font-size:.76rem; white-space:nowrap; }
-    .br2 { background:#1a3a2a; color:var(--green); padding:3px 9px; border-radius:20px; font-weight:700; font-size:.76rem; white-space:nowrap; }
-    .bd { background:#2a2a1a; color:var(--yellow); padding:3px 9px; border-radius:20px; font-weight:700; font-size:.76rem; white-space:nowrap; }
-    .tt { font-size:.74rem; color:var(--green); } .tt::before { content:'✓ '; }
-    .te { font-size:.74rem; color:var(--red); margin-top:2px; } .te::before { content:'✗ '; }
+    /* ── EXERCISE TABLE ── */
+    .ex-table { width: 100%; border-collapse: collapse; }
+    .ex-table td { padding: 11px 14px; border-top: 1px solid var(--border); font-size: .82rem; vertical-align: top; }
+    .ex-table tr:hover td { background: var(--lila-xlt); }
+    .ex-num {
+      width: 28px; height: 28px; border-radius: 50%;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-weight: 900; font-size: .74rem;
+    }
+    .ex-name { font-weight: 800; font-size: .86rem; color: var(--text); }
+    .yt {
+      display: inline-flex; align-items: center; gap: 3px;
+      margin-top: 5px; font-size: .7rem; color: #fff;
+      background: #e05050; padding: 2px 8px; border-radius: 5px;
+      text-decoration: none; font-weight: 700; transition: opacity .2s;
+    }
+    .yt:hover { opacity: .82; }
+    .yt svg { width: 9px; height: 9px; fill: #fff; }
 
-    /* FINISHER */
-    .finisher-box { background:#1a0f08; border:1px solid #fb923c44; border-radius:var(--radius); padding:16px; margin-bottom:8px; }
-    .finisher-box h4 { color:var(--orange); font-size:.88rem; margin-bottom:10px; display:flex; align-items:center; gap:8px; }
-    .fin-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:8px; }
-    .fin-item { background:#ffffff08; border-radius:8px; padding:10px 12px; font-size:.8rem; }
-    .fin-item .fi-name { font-weight:700; }
-    .fin-item .fi-detail { color:var(--muted); font-size:.74rem; margin-top:3px; }
+    .ch-sets { background: var(--lila-lt); color: var(--lila3); padding: 3px 10px; border-radius: 20px; font-weight: 800; font-size: .75rem; white-space: nowrap; }
+    .ch-reps { background: var(--green-lt); color: var(--green); padding: 3px 10px; border-radius: 20px; font-weight: 800; font-size: .75rem; white-space: nowrap; }
+    .ch-rest { background: var(--yellow-lt); color: var(--yellow); padding: 3px 10px; border-radius: 20px; font-weight: 800; font-size: .75rem; white-space: nowrap; }
 
-    /* PROG */
-    .prog-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:10px; margin-bottom:22px; }
-    .prog-card { background:var(--card); border:1px solid var(--border); border-radius:var(--radius); padding:14px; }
-    .prog-card .wl { font-size:.7rem; color:var(--muted); text-transform:uppercase; }
-    .prog-card .wv { font-weight:600; margin-top:4px; font-size:.83rem; }
+    .tt { font-size: .74rem; color: var(--green); font-weight: 600; }
+    .tt::before { content: '✓ '; }
+    .te { font-size: .74rem; color: var(--red); margin-top: 2px; font-weight: 600; }
+    .te::before { content: '✗ '; }
 
-    .nutr-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:10px; margin-bottom:22px; }
-    .nutr-card { background:var(--card); border:1px solid var(--border); border-radius:var(--radius); padding:14px; text-align:center; }
-    .nutr-card .nl { font-size:.68rem; color:var(--muted); text-transform:uppercase; letter-spacing:1px; }
-    .nutr-card .nv { font-size:1.35rem; font-weight:800; margin-top:4px; }
-    .nutr-card .nu { font-size:.72rem; color:var(--muted); }
+    /* ── FINISHER ── */
+    .finisher-box {
+      background: var(--orange-lt);
+      border: 1.5px solid #f0c898;
+      border-radius: var(--radius);
+      padding: 16px 20px; margin-bottom: 8px;
+    }
+    .finisher-box h4 { color: var(--orange); font-size: .88rem; font-weight: 800; margin-bottom: 10px; }
+    .fin-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap: 9px; }
+    .fin-item { background: #ffffff99; border-radius: 10px; padding: 10px 12px; }
+    .fin-name { font-weight: 800; font-size: .8rem; color: var(--text); }
+    .fin-detail { color: var(--muted); font-size: .73rem; margin-top: 3px; }
 
-    .tips { list-style:none; display:flex; flex-direction:column; gap:7px; margin-bottom:22px; }
-    .tips li { background:var(--card); border:1px solid var(--border); border-radius:8px; padding:9px 13px; font-size:.82rem; display:flex; gap:9px; }
+    /* ── CIRCUIT INFO ── */
+    .circuit-info {
+      background: var(--lila-lt); border: 1.5px solid var(--lila2);
+      border-radius: 10px; padding: 11px 16px; margin-bottom: 12px;
+      font-size: .8rem; color: var(--lila3); font-weight: 700;
+    }
 
-    .tbl-wrap { overflow-x:auto; }
-    /* legacy male table styles */
-    .exercise-table { width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--border); border-radius:0 0 var(--radius) var(--radius); overflow:hidden; }
-    .exercise-table th { background:#16162a; padding:9px 11px; text-align:left; font-size:.71rem; color:var(--muted); text-transform:uppercase; letter-spacing:.8px; font-weight:600; }
-    .exercise-table td { padding:11px; border-top:1px solid var(--border); font-size:.82rem; vertical-align:top; }
-    .exercise-table tr:hover td { background:#ffffff06; }
-    .day-section { margin-bottom:8px; }
-    .day-header { display:flex; align-items:center; gap:10px; padding:13px 17px; background:var(--bg2); border-radius:var(--radius) var(--radius) 0 0; border:1px solid var(--border); border-bottom:none; flex-wrap:wrap; }
-    .day-header h2 { font-size:.96rem; font-weight:800; }
-    .dhb { padding:3px 11px; border-radius:20px; font-size:.71rem; font-weight:700; }
-    .dhi { margin-left:auto; font-size:.74rem; color:var(--muted); }
-    .badge-sets { background:#1a2a4a; color:var(--blue); padding:3px 9px; border-radius:20px; font-weight:700; font-size:.76rem; white-space:nowrap; }
-    .badge-reps { background:#1a3a2a; color:var(--green); padding:3px 9px; border-radius:20px; font-weight:700; font-size:.76rem; white-space:nowrap; }
-    .badge-rest-b { background:#2a2a1a; color:var(--yellow); padding:3px 9px; border-radius:20px; font-weight:700; font-size:.76rem; white-space:nowrap; }
-    .tech-tip { font-size:.74rem; color:var(--green); } .tech-tip::before { content:'✓ '; }
-    .tech-error { font-size:.74rem; color:var(--red); margin-top:2px; } .tech-error::before { content:'✗ '; }
+    /* ── PROGRESSION ── */
+    .prog-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(200px,1fr)); gap: 10px; margin-bottom: 24px; }
+    .prog-card { background: var(--card); border: 1.5px solid var(--border); border-radius: var(--radius); padding: 14px 16px; box-shadow: var(--shadow); }
+    .prog-card .pw { font-size: .7rem; color: var(--lila); font-weight: 800; text-transform: uppercase; letter-spacing: .7px; }
+    .prog-card .pv { font-weight: 700; margin-top: 5px; font-size: .83rem; color: var(--text); }
 
-    @media(max-width:640px){ header h1{font-size:1.3rem} .tabs{flex-direction:column;align-items:center} .hide-mobile{display:none} }
-    ::-webkit-scrollbar{width:5px;height:5px} ::-webkit-scrollbar-track{background:var(--bg)} ::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+    /* ── NUTRITION ── */
+    .nutr-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(150px,1fr)); gap: 10px; margin-bottom: 24px; }
+    .nutr-card { background: var(--card); border: 1.5px solid var(--border); border-radius: var(--radius); padding: 14px; text-align: center; box-shadow: var(--shadow); }
+    .nl { font-size: .68rem; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; font-weight: 700; }
+    .nv { font-size: 1.35rem; font-weight: 900; color: var(--lila3); margin-top: 4px; }
+    .nu { font-size: .72rem; color: var(--muted); font-weight: 600; }
+
+    .tips { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-bottom: 28px; }
+    .tips li { background: var(--card); border: 1.5px solid var(--border); border-radius: 12px; padding: 10px 14px; font-size: .82rem; display: flex; gap: 10px; box-shadow: var(--shadow); }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center; padding: 24px;
+      color: var(--muted); font-size: .78rem; font-weight: 600;
+      border-top: 1px solid var(--border);
+    }
+
+    .tbl-wrap { overflow-x: auto; }
+    @media(max-width:640px){ .hide-sm { display: none; } }
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--lila2); border-radius: 3px; }
   </style>
 </head>
 <body>
 
+<!-- ══════════ HEADER ══════════ -->
 <header>
-  <h1>🏋️ RUTINAS GYM — <span class="blue">HOMBRE</span> & <span class="pink">MUJER</span></h1>
-  <p class="sub">Principiante · 5 días/semana · 60 min/sesión · Clic en el día para ver ejercicios</p>
-  <div class="alert">
+  <div class="header-badge">🌸 Plan Personal de Entrenamiento</div>
+  <h1>Rutina de <span class="name">Mafe</span> 💜</h1>
+  <p class="sub">Principiante · 5 días/semana · 60 min/sesión · Tonificación + Quema</p>
+  <div class="stats-row">
+    <span class="stat-pill">⚖️ 65 kg</span>
+    <span class="stat-pill">📏 162 cm</span>
+    <span class="stat-pill">🎯 Tonificar + Quemar</span>
+    <span class="stat-pill">🔥 ~350-450 kcal/sesión</span>
+    <span class="stat-pill">💪 Método Supersets + HIIT</span>
+  </div>
+  <div class="alert-med">
     <span>⚕️</span>
-    <span><strong>Aviso médico:</strong> Consultar médico antes de iniciar si tienes hipertensión, diabetes, lesiones articulares, problemas cardíacos, embarazo o cirugía reciente.</span>
+    <span><strong>Aviso médico:</strong> Consultar médico antes de iniciar si tienes hipertensión, diabetes, lesiones articulares, problemas cardíacos, embarazo o cirugía reciente. Detener ante dolor en pecho, mareo o dificultad respiratoria.</span>
   </div>
 </header>
 
-<div class="tabs">
-  <button class="tab-btn male active" onclick="switchTab('male')">🔵 Hombre — 76 kg / 170 cm</button>
-  <button class="tab-btn female" onclick="switchTab('female')">🔴 Mujer — 65 kg / 162 cm · Tonificación + Quema</button>
-</div>
+<!-- ══════════ MAIN ══════════ -->
+<div class="main">
 
-<!-- ===================== MALE ===================== -->
-<div id="tab-male" class="content active">
-  <div class="profile-grid" style="margin-top:22px">
-    <div class="profile-card"><div class="lbl">Peso</div><div class="val mc">76 kg</div></div>
-    <div class="profile-card"><div class="lbl">Altura</div><div class="val mc">170 cm</div></div>
-    <div class="profile-card"><div class="lbl">IMC</div><div class="val mc">26.3</div></div>
-    <div class="profile-card"><div class="lbl">Objetivo</div><div class="val" style="font-size:.88rem">Recomposición</div></div>
-    <div class="profile-card"><div class="lbl">Nivel</div><div class="val" style="font-size:.88rem;color:var(--green)">Principiante</div></div>
-    <div class="profile-card"><div class="lbl">Frecuencia</div><div class="val mc">5 días</div></div>
+  <!-- METHOD -->
+  <div class="method-banner">
+    <span class="mb-icon">⚡</span>
+    <div>
+      <strong>¿Por qué Supersets?</strong>
+      <span>— 2 ejercicios sin pausa entre ellos → frecuencia cardíaca elevada todo el tiempo → tonifica Y quema simultáneamente. Descanso 30-45 seg solo entre cada par completo.</span>
+    </div>
   </div>
 
-  <div class="sec-title">📅 Estructura semanal — clic en día para ver rutina</div>
+  <!-- WEEK -->
+  <div class="sec-title">📅 Semana de entrenamiento — toca un día para ver la rutina</div>
   <div class="week-grid">
-    <div class="day-card male-day" onclick="showDay('m',1,this)"><div class="dn">Lunes</div><div class="df">Pecho + Tríceps</div><div class="db bp">PUSH</div><div class="kcal">🔥 ~320 kcal</div></div>
-    <div class="day-card male-day" onclick="showDay('m',2,this)"><div class="dn">Martes</div><div class="df">Espalda + Bíceps</div><div class="db bpu">PULL</div><div style="font-size:.66rem;color:var(--muted);margin-top:4px">Sin HIIT · recuperación</div></div>
-    <div class="day-card male-day" onclick="showDay('m',3,this)"><div class="dn">Miércoles</div><div class="df">Piernas + Glúteos</div><div class="db bl">LEGS</div><div class="kcal">🔥 ~380 kcal</div></div>
-    <div class="day-card male-day" onclick="showDay('m',4,this)"><div class="dn">Jueves</div><div class="df">Hombros + Core</div><div class="db bc">CORE</div><div style="font-size:.66rem;color:var(--muted);margin-top:4px">Sin HIIT · recuperación</div></div>
-    <div class="day-card male-day" onclick="showDay('m',5,this)"><div class="dn">Viernes</div><div class="df">Full Body + HIIT</div><div class="db bf">MAX QUEMA</div><div class="kcal">🔥 ~400 kcal</div></div>
-    <div class="day-card rest"><div class="dn">Sábado</div><div class="df">Cardio ligero</div><div class="db br">ACTIVO</div></div>
-    <div class="day-card rest"><div class="dn">Domingo</div><div class="df">Descanso</div><div class="db br">REST</div></div>
+    <div class="day-card" onclick="showDay(1,this)">
+      <div class="dc-num">Lunes</div>
+      <div class="dc-name">Glúteos + Isquios</div>
+      <div class="dc-badge b-glutes">Glúteos</div>
+      <div class="dc-kcal">🔥 ~380 kcal</div>
+    </div>
+    <div class="day-card" onclick="showDay(2,this)">
+      <div class="dc-num">Martes</div>
+      <div class="dc-name">Espalda + Hombros</div>
+      <div class="dc-badge b-pull">Upper Pull</div>
+      <div class="dc-kcal">🔥 ~340 kcal</div>
+    </div>
+    <div class="day-card" onclick="showDay(3,this)">
+      <div class="dc-num">Miércoles</div>
+      <div class="dc-name">Full Body Circuito</div>
+      <div class="dc-badge b-full">Max Quema</div>
+      <div class="dc-kcal">🔥 ~430 kcal</div>
+    </div>
+    <div class="day-card" onclick="showDay(4,this)">
+      <div class="dc-num">Jueves</div>
+      <div class="dc-name">Cuádriceps + Core</div>
+      <div class="dc-badge b-legs">Piernas</div>
+      <div class="dc-kcal">🔥 ~360 kcal</div>
+    </div>
+    <div class="day-card" onclick="showDay(5,this)">
+      <div class="dc-num">Viernes</div>
+      <div class="dc-name">Glúteos + HIIT</div>
+      <div class="dc-badge b-max">Max Quema</div>
+      <div class="dc-kcal">🔥 ~450 kcal</div>
+    </div>
+    <div class="day-card rest">
+      <div class="dc-num">Sábado</div>
+      <div class="dc-name">Caminata 30 min</div>
+      <div class="dc-badge b-rest">Activo</div>
+    </div>
+    <div class="day-card rest">
+      <div class="dc-num">Domingo</div>
+      <div class="dc-name">Descanso total</div>
+      <div class="dc-badge b-rest">Rest</div>
+    </div>
   </div>
 
-  <div class="click-hint" id="hint-m"><span style="font-size:1.3rem">👆</span><span>Selecciona un día para ver calentamiento y ejercicios</span></div>
+  <!-- HINT -->
+  <div class="hint" id="hint">
+    <span style="font-size:1.5rem">👆</span>
+    <span>Toca un día de entrenamiento para ver el calentamiento, los supersets y el finisher HIIT del día</span>
+  </div>
 
-  <div class="day-detail" id="detail-m">
-    <div class="detail-hdr"><h2 id="detail-m-title">—</h2><button class="close-btn" onclick="closeDay('m')">✕ Cerrar</button></div>
+  <!-- DETAIL PANEL -->
+  <div class="day-detail" id="detail">
+
+    <div class="detail-header">
+      <h2 id="detail-title">—</h2>
+      <span class="kcal-chip" id="detail-kcal">🔥 —</span>
+      <button class="close-btn" onclick="closeDay()">✕ Cerrar</button>
+    </div>
+
+    <!-- ── WARMUP (siempre visible) ── -->
     <div class="warmup-box">
-      <h3>🔥 CALENTAMIENTO — 15 minutos</h3>
-      <div class="warmup-grid">
-        <div class="wi"><span class="wt">5 min</span>Bicicleta estática o caminata rápida 60-65% FC máx</div>
-        <div class="wi"><span class="wt">1 min</span>Rotación de hombros 10 adelante, 10 atrás</div>
-        <div class="wi"><span class="wt">1 min</span>Rotación de caderas en círculo</div>
-        <div class="wi"><span class="wt">1 min</span>Sentadilla al aire × 15 reps</div>
-        <div class="wi"><span class="wt">1 min</span>Plancha isométrica 30 seg × 2</div>
-        <div class="wi"><span class="wt">1 min</span>Jumping jacks × 20</div>
-        <div class="wi"><span class="wt">1 min</span>Estocadas caminando × 10 por pierna</div>
-        <div class="wi"><span class="wt">2 min</span>Estiramientos dinámicos: cuádriceps, isquios, pecho</div>
-        <div class="wi"><span class="wt">2 min</span>Activación del grupo del día con peso muy ligero</div>
-      </div>
-    </div>
-
-    <!-- M DAY 1 -->
-    <div class="day-section" id="m-day-1">
-      <div class="day-header"><h2>💪 DÍA 1 — PECHO + TRÍCEPS</h2><span class="dhb bp">PUSH</span><span class="kcal-badge">🔥 ~320 kcal</span><span class="dhi">40 min pesas + 10 min HIIT</span></div>
-      <div class="tbl-wrap"><table class="exercise-table">
-        <thead><tr><th>#</th><th>Ejercicio</th><th>Series</th><th>Reps</th><th>Descanso</th><th class="hide-mobile">Técnica / Error</th></tr></thead>
-        <tbody>
-          <tr><td><span class="ex-num" style="background:#1a2a4a;color:var(--blue)">1</span></td><td><div class="ex-name">Press banca con barra</div><a class="yt" href="https://www.youtube.com/results?search_query=press+banca+barra+tecnica" target="_blank"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Ver</a></td><td><span class="badge-sets">3</span></td><td><span class="badge-reps">10-12</span></td><td><span class="badge-rest-b">90s</span></td><td class="hide-mobile"><div class="tech-tip">Escápulas retraídas, bajar al pecho</div><div class="tech-error">Rebotar barra / codos muy abiertos</div></td></tr>
-          <tr><td><span class="ex-num" style="background:#1a2a4a;color:var(--blue)">2</span></td><td><div class="ex-name">Press inclinado mancuernas</div><a class="yt" href="https://www.youtube.com/results?search_query=press+inclinado+mancuernas+tecnica" target="_blank"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Ver</a></td><td><span class="badge-sets">3</span></td><td><span class="badge-reps">10-12</span></td><td><span class="badge-rest-b">90s</span></td><td class="hide-mobile"><div class="tech-tip">Ángulo 30-45°, codos a 45° del cuerpo</div><div class="tech-error">Arco excesivo de espalda</div></td></tr>
-          <tr><td><span class="ex-num" style="background:#1a2a4a;color:var(--blue)">3</span></td><td><div class="ex-name">Aperturas mancuernas (Fly)</div><a class="yt" href="https://www.youtube.com/results?search_query=apertura+pecho+fly+tecnica" target="_blank"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Ver</a></td><td><span class="badge-sets">3</span></td><td><span class="badge-reps">12-15</span></td><td><span class="badge-rest-b">60s</span></td><td class="hide-mobile"><div class="tech-tip">Ligera flexión de codo</div><div class="tech-error">Bajar demasiado = riesgo hombro</div></td></tr>
-          <tr><td><span class="ex-num" style="background:#1a2a4a;color:var(--blue)">4</span></td><td><div class="ex-name">Fondos en paralelas</div><a class="yt" href="https://www.youtube.com/results?search_query=fondos+paralelas+pecho+tecnica" target="_blank"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Ver</a></td><td><span class="badge-sets">3</span></td><td><span class="badge-reps">8-10</span></td><td><span class="badge-rest-b">90s</span></td><td class="hide-mobile"><div class="tech-tip">Inclinarse adelante para pecho</div><div class="tech-error">Bloquear codos arriba</div></td></tr>
-          <tr><td><span class="ex-num" style="background:#1a2a4a;color:var(--blue)">5</span></td><td><div class="ex-name">Extensión tríceps polea</div><a class="yt" href="https://www.youtube.com/results?search_query=extension+triceps+polea+tecnica" target="_blank"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Ver</a></td><td><span class="badge-sets">3</span></td><td><span class="badge-reps">12-15</span></td><td><span class="badge-rest-b">60s</span></td><td class="hide-mobile"><div class="tech-tip">Codos fijos, extensión completa</div><div class="tech-error">Mover codos hacia adelante</div></td></tr>
-          <tr><td><span class="ex-num" style="background:#1a2a4a;color:var(--blue)">6</span></td><td><div class="ex-name">Press cerrado con barra</div><a class="yt" href="https://www.youtube.com/results?search_query=press+cerrado+triceps+tecnica" target="_blank"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Ver</a></td><td><span class="badge-sets">3</span></td><td><span class="badge-reps">10-12</span></td><td><span class="badge-rest-b">90s</span></td><td class="hide-mobile"><div class="tech-tip">Agarre ancho hombros, codos pegados</div><div class="tech-error">Agarre muy estrecho = dolor muñeca</div></td></tr>
-        </tbody>
-      </table></div>
-      <div class="finisher-box">
-        <h4>🏃 FINISHER HIIT — 10 minutos · Post pecho/tríceps</h4>
-        <div class="fin-grid">
-          <div class="fin-item"><div class="fi-name">Semana 1-2: Cardio moderado</div><div class="fi-detail">Bicicleta estática nivel 6-7 · 10 min continuo · 65-70% FC máx</div></div>
-          <div class="fin-item"><div class="fi-name">Semana 3-4: HIIT básico</div><div class="fi-detail">30s sprint bicicleta / 30s suave · 10 rondas · ~130 kcal extra</div></div>
-          <div class="fin-item"><div class="fi-name">Semana 5+: HIIT avanzado</div><div class="fi-detail">40s máximo / 20s descanso · 12 rondas · bicicleta o treadmill</div></div>
-        </div>
-      </div>
-    </div>
-
-    <!-- M DAY 2 -->
-    <div class="day-section" id="m-day-2">
-      <div class="day-header"><h2>🔃 DÍA 2 — ESPALDA + BÍCEPS</h2><span class="dhb bpu">PULL</span><span class="dhi">~45 min</span></div>
-      <div class="tbl-wrap"><table class="exercise-table">
-        <thead><tr><th>#</th><th>Ejercicio</th><th>Series</th><th>Reps</th><th>Descanso</th><th class="hide-mobile">Técnica / Error</th></tr></thead>
-        <tbody>
-          <tr><td><span class="ex-num" style="background:#1a3a2a;color:var(--green)">1</span></td><td><div class="ex-name">Jalón al pecho polea</div><a class="yt" href="https://www.youtube.com/results?search_query=jalon+al+pecho+tecnica" target="_blank"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Ver</a></td><td><span class="badge-sets">3</span></td><td><span class="badge-reps">10-12</span></td><td><span class="badge-rest-b">90s</span></td><td class="hide-mobile"><div class="tech-tip">Pecho hacia barra, escápulas abajo</div><div class="tech-error">Tirar solo con brazos</div></td></tr>
-          <tr><td><span class="ex-num" style="background:#1a3a2a;color:var(--green)">2</span></td><td><div class="ex-name">Remo con barra</div><a class="yt" href="https://www.youtube.com/results?search_query=remo+barra+barbell+row+tecnica" target="_blank"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Ver</a></td><td><span class="badge-sets">3</span></td><td><span class="badge-reps">10-12</span></td><td><span class="badge-rest-b">90s</span></td><td class="hide-mobile"><div class="tech-tip">Espalda plana, jalón al ombligo</div><div class="tech-error">Redondear la espalda baja</div></td></tr>
-          <tr><td><span class="ex-num" style="background:#1a3a2a;color:var(--green)">3</span></td><td><div class="ex-name">Remo mancuerna un brazo</div><a class="yt" href="https://www.youtube.com/results?search_query=remo+mancuerna+un+brazo" target="_blank"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Ver</a></td><td><span class="badge-sets">3</span></td><td><span class="badge-reps">10-12 c/u</span></td><td><span class="badge-rest-b">60s</span></td><td class="hide-mobile"><div class="tech-tip">Apoyo rodilla y mano, codo alto</div><div class="tech-error">Rotar torso excesivamente</div></td></tr>
-          <tr><td><span class="ex-num" style="background:#1a3a2a;color:var(--green)">4</span></td><td><div class="ex-name">Pull-over mancuerna</div><a class="yt" href="https://www.youtube.com/results?search_query=pullover+mancuerna+dorsal" target="_blank"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Ver</a></td><td><span class="badge-sets">3</span></td><td><span class="badge-reps">12-15</span></td><td><span class="badge-rest-b">60s</span></td><td class="hide-mobile"><div class="tech-tip">Brazos ligeramente flexionados</div><div class="tech-error">Doblar codos en exceso</div></td></tr>
-          <tr><td><span class="ex-num" style="background:#1a3a2a;color:var(--green)">5</span></td><td><div class="ex-name">Curl con barra</div><a class="yt" href="https://www.youtube.com/results?search_query=curl+biceps+barra+tecnica" target="_blank"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Ver</a></td><td><span class="badge-sets">3</span></td><td><span class="badge-reps">10-12</span></td><td><span class="badge-rest-b">90s</span></td><td class="hide-mobile"><div class="tech-tip">Codos fijos, supinación completa</div><div class="tech-error">Balancear torso</div></td></tr>
-          <tr><td><span class="ex-num" style="background:#1a3a2a;color:var(--green)">6</span></td><td><div class="ex-name">Curl martillo mancuernas</div><a class="yt" href="https://www.youtube.com/results?search_query=curl+martillo+hammer+curl" target="_blank"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Ver</a></td><td><span class="badge-sets">3</span></td><td><span class="badge-reps">12</span></td><td><span class="badge-rest-b">60s</span></td><td class="hide-mobile"><div class="tech-tip">Agarre neutro, movimiento controlado</div><div class="tech-error">Subir demasiado rápido</div></td></tr>
-        </tbody>
-      </table></div>
-    </div>
-
-    <!-- M DAY 3 -->
-    <div class="day-section" id="m-day-3">
-      <div class="day-header"><h2>🦵 DÍA 3 — PIERNAS + GLÚTEOS</h2><span class="dhb bl">LEGS</span><span class="kcal-badge">🔥 ~380 kcal</span><span class="dhi">40 min pesas + 10 min HIIT</span></div>
-      <div class="tbl-wrap"><table class="exercise-table">
-        <thead><tr><th>#</th><th>Ejercicio</th><th>Series</th><th>Reps</th><th>Descanso</th><th class="hide-mobile">Técnica / Error</th></tr></thead>
-        <tbody>
-          <tr><td><span class="ex-num" style="background:#2a1a3a;color:#c084fc">1</span></td><td><div class="ex-name">Sentadilla con barra</div><a class="yt" href="https://www.youtube.com/results?search_query=sentadilla+barra+tecnica+principiante" target="_blank"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Ver</a></td><td><span class="badge-sets">4</span></td><td><span class="badge-reps">8-10</span></td><td><span class="badge-rest-b">2 min</span></td><td class="hide-mobile"><div class="tech-tip">Pies ancho hombros, 90° profundidad</div><div class="tech-error">Rodillas adentro / talones levantarse</div></td></tr>
-          <tr><td><span class="ex-num" style="background:#2a1a3a;color:#c084fc">2</span></td><td><div class="ex-name">Prensa de pierna 45°</div><a class="yt" href="https://www.youtube.com/results?search_query=prensa+pierna+45+tecnica" target="_blank"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Ver</a></td><td><span class="badge-sets">3</span></td><td><span class="badge-reps">10-12</span></td><td><span class="badge-rest-b">90s</span></td><td class="hide-mobile"><div class="tech-tip">No bloquear rodillas arriba</div><div class="tech-error">Despegar glúteos</div></td></tr>
-          <tr><td><span class="ex-num" style="background:#2a1a3a;color:#c084fc">3</span></td><td><div class="ex-name">Extensión cuádriceps</div><a class="yt" href="https://www.youtube.com/results?search_query=extension+cuadriceps+maquina" target="_blank"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Ver</a></td><td><span class="badge-sets">3</span></td><td><span class="badge-reps">12-15</span></td><td><span class="badge-rest-b">60s</span></td><td class="hide-mobile"><div class="tech-tip">Rango completo, contracción en cima</div><div class="tech-error">Balancear cuerpo</div></td></tr>
-          <tr><td><span class="ex-num" style="background:#2a1a3a;color:#c084fc">4</span></td><td><div class="ex-name">Curl isquiotibiales</div><a class="yt" href="https://www.youtube.com/results?search_query=curl+isquiotibiales+maquina" target="_blank"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Ver</a></td><td><span class="badge-sets">3</span></td><td><span class="badge-reps">12-15</span></td><td><span class="badge-rest-b">60s</span></td><td class="hide-mobile"><div class="tech-tip">Contraer al máximo al final</div><div class="tech-error">Levantar caderas</div></td></tr>
-          <tr><td><span class="ex-num" style="background:#2a1a3a;color:#c084fc">5</span></td><td><div class="ex-name">Peso muerto rumano</div><a class="yt" href="https://www.youtube.com/results?search_query=peso+muerto+rumano+tecnica" target="_blank"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Ver</a></td><td><span class="badge-sets">3</span></td><td><span class="badge-reps">10-12</span></td><td><span class="badge-rest-b">90s</span></td><td class="hide-mobile"><div class="tech-tip">Espalda neutra, caderas atrás</div><div class="tech-error">Redondear la espalda</div></td></tr>
-          <tr><td><span class="ex-num" style="background:#2a1a3a;color:#c084fc">6</span></td><td><div class="ex-name">Elevación pantorrillas</div><a class="yt" href="https://www.youtube.com/results?search_query=elevacion+pantorrillas+gemelos" target="_blank"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Ver</a></td><td><span class="badge-sets">3</span></td><td><span class="badge-reps">15-20</span></td><td><span class="badge-rest-b">45s</span></td><td class="hide-mobile"><div class="tech-tip">Rango completo, pausa 1 seg arriba</div><div class="tech-error">Rebotar en parte baja</div></td></tr>
-        </tbody>
-      </table></div>
-    </div>
-
-      <div class="finisher-box">
-        <h4>🏃 FINISHER HIIT — 10 minutos · Post piernas · Mayor quema de grasa</h4>
-        <div class="fin-grid">
-          <div class="fin-item"><div class="fi-name">StairMaster (ideal)</div><div class="fi-detail">Nivel 6-8 · 10 min · piernas ya calientes = máxima activación glúteo + quema</div></div>
-          <div class="fin-item"><div class="fi-name">Semana 3-4: Treadmill inclinación</div><div class="fi-detail">12% inclinación · 5.5 km/h · 10 min · bajo impacto articular post-squat</div></div>
-          <div class="fin-item"><div class="fi-name">Semana 5+: HIIT bicicleta</div><div class="fi-detail">30s sprint / 30s suave · 10 rondas · ~150 kcal extra en 10 min</div></div>
-        </div>
-      </div>
-    </div>
-
-    <!-- M DAY 4 -->
-    <div class="day-section" id="m-day-4">
-      <div class="day-header"><h2>🎯 DÍA 4 — HOMBROS + CORE</h2><span class="dhb bc">CORE</span><span class="dhi">~45 min</span></div>
-      <div class="tbl-wrap"><table class="exercise-table">
-        <thead><tr><th>#</th><th>Ejercicio</th><th>Series</th><th>Reps</th><th>Descanso</th><th class="hide-mobile">Técnica / Error</th></tr></thead>
-        <tbody>
-          <tr><td><span class="ex-num" style="background:#3a2a1a;color:var(--yellow)">1</span></td><td><div class="ex-name">Press militar barra pie</div><a class="yt" href="https://www.youtube.com/results?search_query=press+militar+barra+overhead+press" target="_blank"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Ver</a></td><td><span class="badge-sets">3</span></td><td><span class="badge-reps">10-12</span></td><td><span class="badge-rest-b">90s</span></td><td class="hide-mobile"><div class="tech-tip">Core activado, empuje vertical</div><div class="tech-error">Arquear lumbar</div></td></tr>
-          <tr><td><span class="ex-num" style="background:#3a2a1a;color:var(--yellow)">2</span></td><td><div class="ex-name">Elevaciones laterales</div><a class="yt" href="https://www.youtube.com/results?search_query=elevaciones+laterales+deltoides+tecnica" target="_blank"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Ver</a></td><td><span class="badge-sets">3</span></td><td><span class="badge-reps">12-15</span></td><td><span class="badge-rest-b">60s</span></td><td class="hide-mobile"><div class="tech-tip">Codo ligeramente doblado, hasta hombro</div><div class="tech-error">Subir sobre el hombro = lesión</div></td></tr>
-          <tr><td><span class="ex-num" style="background:#3a2a1a;color:var(--yellow)">3</span></td><td><div class="ex-name">Elevaciones frontales alternas</div><a class="yt" href="https://www.youtube.com/results?search_query=elevacion+frontal+alternada+mancuerna" target="_blank"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Ver</a></td><td><span class="badge-sets">3</span></td><td><span class="badge-reps">12 c/u</span></td><td><span class="badge-rest-b">60s</span></td><td class="hide-mobile"><div class="tech-tip">Pulgar arriba, subir a 90°</div><div class="tech-error">Balancear cuerpo</div></td></tr>
-          <tr><td><span class="ex-num" style="background:#3a2a1a;color:var(--yellow)">4</span></td><td><div class="ex-name">Face pull polea</div><a class="yt" href="https://www.youtube.com/results?search_query=face+pull+polea+hombro+posterior" target="_blank"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Ver</a></td><td><span class="badge-sets">3</span></td><td><span class="badge-reps">15</span></td><td><span class="badge-rest-b">60s</span></td><td class="hide-mobile"><div class="tech-tip">Codos altos, jalar hacia cara</div><div class="tech-error">Bajar los codos</div></td></tr>
-          <tr><td><span class="ex-num" style="background:#3a2a1a;color:var(--yellow)">5</span></td><td><div class="ex-name">Plancha abdominal</div><a class="yt" href="https://www.youtube.com/results?search_query=plancha+abdominal+tecnica+correcta" target="_blank"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Ver</a></td><td><span class="badge-sets">3</span></td><td><span class="badge-reps">30-45 seg</span></td><td><span class="badge-rest-b">45s</span></td><td class="hide-mobile"><div class="tech-tip">Cuerpo recto, glúteos contraídos</div><div class="tech-error">Levantar caderas / hundir espalda</div></td></tr>
-          <tr><td><span class="ex-num" style="background:#3a2a1a;color:var(--yellow)">6</span></td><td><div class="ex-name">Crunch máquina</div><a class="yt" href="https://www.youtube.com/results?search_query=crunch+maquina+abdominales" target="_blank"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Ver</a></td><td><span class="badge-sets">3</span></td><td><span class="badge-reps">15</span></td><td><span class="badge-rest-b">45s</span></td><td class="hide-mobile"><div class="tech-tip">Flexión tronco, exhalar al subir</div><div class="tech-error">Tirar del cuello</div></td></tr>
-          <tr><td><span class="ex-num" style="background:#3a2a1a;color:var(--yellow)">7</span></td><td><div class="ex-name">Elevación piernas colgado</div><a class="yt" href="https://www.youtube.com/results?search_query=elevacion+piernas+colgado+barra" target="_blank"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Ver</a></td><td><span class="badge-sets">3</span></td><td><span class="badge-reps">10-12</span></td><td><span class="badge-rest-b">60s</span></td><td class="hide-mobile"><div class="tech-tip">Movimiento controlado</div><div class="tech-error">Usar impulso del cuerpo</div></td></tr>
-        </tbody>
-      </table></div>
-    </div>
-
-    <!-- M DAY 5 -->
-    <div class="day-section" id="m-day-5">
-      <div class="day-header"><h2>⚡ DÍA 5 — FULL BODY + HIIT</h2><span class="dhb bf">MAX QUEMA</span><span class="kcal-badge">🔥 ~400 kcal</span><span class="dhi">40 min pesas + 12 min HIIT</span></div>
-      <div class="tbl-wrap"><table class="exercise-table">
-        <thead><tr><th>#</th><th>Ejercicio</th><th>Series</th><th>Reps</th><th>Descanso</th><th class="hide-mobile">Músculo</th></tr></thead>
-        <tbody>
-          <tr><td><span class="ex-num" style="background:#2a2a1a;color:var(--orange)">1</span></td><td><div class="ex-name">Sentadilla goblet</div><a class="yt" href="https://www.youtube.com/results?search_query=sentadilla+goblet+mancuerna" target="_blank"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Ver</a></td><td><span class="badge-sets">3</span></td><td><span class="badge-reps">12</span></td><td><span class="badge-rest-b">75s</span></td><td class="hide-mobile" style="color:var(--muted)">Cuádriceps, glúteos, core</td></tr>
-          <tr><td><span class="ex-num" style="background:#2a2a1a;color:var(--orange)">2</span></td><td><div class="ex-name">Press banca mancuernas</div><a class="yt" href="https://www.youtube.com/results?search_query=press+banca+mancuernas+tecnica" target="_blank"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Ver</a></td><td><span class="badge-sets">3</span></td><td><span class="badge-reps">12</span></td><td><span class="badge-rest-b">75s</span></td><td class="hide-mobile" style="color:var(--muted)">Pecho, estabilizadores</td></tr>
-          <tr><td><span class="ex-num" style="background:#2a2a1a;color:var(--orange)">3</span></td><td><div class="ex-name">Remo mancuernas</div><a class="yt" href="https://www.youtube.com/results?search_query=remo+mancuernas+ambos+brazos" target="_blank"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Ver</a></td><td><span class="badge-sets">3</span></td><td><span class="badge-reps">12</span></td><td><span class="badge-rest-b">75s</span></td><td class="hide-mobile" style="color:var(--muted)">Espalda, bíceps</td></tr>
-          <tr><td><span class="ex-num" style="background:#2a2a1a;color:var(--orange)">4</span></td><td><div class="ex-name">Zancadas alternadas</div><a class="yt" href="https://www.youtube.com/results?search_query=zancadas+estocadas+mancuernas" target="_blank"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Ver</a></td><td><span class="badge-sets">3</span></td><td><span class="badge-reps">10 c/u</span></td><td><span class="badge-rest-b">60s</span></td><td class="hide-mobile" style="color:var(--muted)">Piernas, equilibrio</td></tr>
-          <tr><td><span class="ex-num" style="background:#2a2a1a;color:var(--orange)">5</span></td><td><div class="ex-name">Press Arnold</div><a class="yt" href="https://www.youtube.com/results?search_query=press+arnold+hombros+tecnica" target="_blank"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Ver</a></td><td><span class="badge-sets">3</span></td><td><span class="badge-reps">10-12</span></td><td><span class="badge-rest-b">75s</span></td><td class="hide-mobile" style="color:var(--muted)">Hombros 360°</td></tr>
-          <tr><td><span class="ex-num" style="background:#2a2a1a;color:var(--orange)">6</span></td><td><div class="ex-name">Curl + Press simultáneo</div><a class="yt" href="https://www.youtube.com/results?search_query=curl+press+mancuernas+combinado" target="_blank"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Ver</a></td><td><span class="badge-sets">3</span></td><td><span class="badge-reps">10</span></td><td><span class="badge-rest-b">60s</span></td><td class="hide-mobile" style="color:var(--muted)">Bíceps + deltoides</td></tr>
-          <tr><td><span class="ex-num" style="background:#2a2a1a;color:var(--orange)">7</span></td><td><div class="ex-name">Plancha lateral</div><a class="yt" href="https://www.youtube.com/results?search_query=plancha+lateral+core+oblicuos" target="_blank"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Ver</a></td><td><span class="badge-sets">3</span></td><td><span class="badge-reps">20s c/lado</span></td><td><span class="badge-rest-b">45s</span></td><td class="hide-mobile" style="color:var(--muted)">Core lateral</td></tr>
-        </tbody>
-      </table></div>
-      <div class="finisher-box">
-        <h4>🔥 FINISHER HIIT — 12 minutos · Día de mayor quema total</h4>
-        <div class="fin-grid">
-          <div class="fin-item"><div class="fi-name">Semana 1-2: Cardio moderado</div><div class="fi-detail">Treadmill 5.5 km/h inclinación 8% · 12 min continuo · cierre de semana activo</div></div>
-          <div class="fin-item"><div class="fi-name">Semana 3-4: HIIT treadmill</div><div class="fi-detail">30s sprint 9 km/h / 45s caminata 4 km/h · 10 ciclos · ~160 kcal extra</div></div>
-          <div class="fin-item"><div class="fi-name">Semana 5+: HIIT máximo</div><div class="fi-detail">40s sprint máximo / 20s descanso · 15 rondas · EPOC elevado post-sesión</div></div>
-        </div>
-      </div>
-    </div>
-  </div><!-- /detail-m -->
-
-  <div class="sec-title" style="margin-top:30px">📈 Progresión semanal</div>
-  <div class="prog-grid">
-    <div class="prog-card"><div class="wl">Semana 1-2</div><div class="wv">Aprender técnica. Peso ligero-moderado. Prioridad = forma correcta.</div></div>
-    <div class="prog-card"><div class="wl">Semana 3-4</div><div class="wv">Aumentar 2.5-5 kg si completás todas las reps bien.</div></div>
-    <div class="prog-card"><div class="wl">Semana 5-6</div><div class="wv">Añadir 1 serie extra en compuestos principales.</div></div>
-    <div class="prog-card"><div class="wl">Semana 7-8</div><div class="wv">Tempo lento (3 seg bajada) o reducir descanso 10-15 seg.</div></div>
-    <div class="prog-card"><div class="wl">Cada 4 semanas</div><div class="wv">Semana de descarga: volumen -40%, mantener intensidad.</div></div>
-  </div>
-  <div class="sec-title">🥗 Nutrición — Hombre 76 kg</div>
-  <div class="nutr-grid">
-    <div class="nutr-card"><div class="nl">Calorías</div><div class="nv mc">~2,300</div><div class="nu">kcal/día (déficit -200)</div></div>
-    <div class="nutr-card"><div class="nl">Proteína</div><div class="nv mc">137-167g</div><div class="nu">1.8-2.2g/kg</div></div>
-    <div class="nutr-card"><div class="nl">Carbos</div><div class="nv mc">228-304g</div><div class="nu">3-4g/kg</div></div>
-    <div class="nutr-card"><div class="nl">Grasas</div><div class="nv mc">~76g</div><div class="nu">1g/kg</div></div>
-    <div class="nutr-card"><div class="nl">Agua</div><div class="nv mc">2.5-3L</div><div class="nu">+500ml entreno</div></div>
-  </div>
-</div><!-- /tab-male -->
-
-<!-- ===================== FEMALE ===================== -->
-<div id="tab-female" class="content">
-  <div class="profile-grid" style="margin-top:22px">
-    <div class="profile-card"><div class="lbl">Peso</div><div class="val fc">65 kg</div></div>
-    <div class="profile-card"><div class="lbl">Altura</div><div class="val fc">162 cm</div></div>
-    <div class="profile-card"><div class="lbl">IMC</div><div class="val fc">24.8</div></div>
-    <div class="profile-card"><div class="lbl">Objetivo</div><div class="val" style="font-size:.82rem">Tonificación + Quema</div></div>
-    <div class="profile-card"><div class="lbl">Método</div><div class="val" style="font-size:.82rem;color:var(--orange)">Supersets + HIIT</div></div>
-    <div class="profile-card"><div class="lbl">Quema est.</div><div class="val fc">350-450</div><div style="font-size:.7rem;color:var(--muted)">kcal/sesión</div></div>
-  </div>
-
-  <!-- METODO INFO -->
-  <div style="background:#1a0f08;border:1px solid #fb923c44;border-radius:var(--radius);padding:14px 18px;margin-bottom:20px;font-size:.83rem;">
-    <strong style="color:var(--orange)">⚡ ¿Por qué supersets?</strong>
-    <span style="color:var(--muted);margin-left:8px;">Series normales con 90s descanso = FC baja = pocas calorías. Supersets = 2 ejercicios sin pausa entre ellos → FC elevada todo el tiempo → tonifica Y quema simultáneamente. Descanso solo entre cada par completo (30-45 seg).</span>
-  </div>
-
-  <div class="sec-title">📅 Estructura semanal — clic en día para ver rutina</div>
-  <div class="week-grid">
-    <div class="day-card female-day" onclick="showDay('f',1,this)">
-      <div class="dn">Lunes</div><div class="df">Glúteos + Isquios</div>
-      <div class="db bg">GLÚTEOS</div><div class="kcal">🔥 ~380 kcal</div>
-    </div>
-    <div class="day-card female-day" onclick="showDay('f',2,this)">
-      <div class="dn">Martes</div><div class="df">Espalda + Hombros</div>
-      <div class="db bpu">UPPER PULL</div><div class="kcal">🔥 ~340 kcal</div>
-    </div>
-    <div class="day-card female-day" onclick="showDay('f',3,this)">
-      <div class="dn">Miércoles</div><div class="df">Full Body Circuito</div>
-      <div class="db bf">MAX QUEMA</div><div class="kcal">🔥 ~430 kcal</div>
-    </div>
-    <div class="day-card female-day" onclick="showDay('f',4,this)">
-      <div class="dn">Jueves</div><div class="df">Cuádriceps + Core</div>
-      <div class="db bl">PIERNAS</div><div class="kcal">🔥 ~360 kcal</div>
-    </div>
-    <div class="day-card female-day" onclick="showDay('f',5,this)">
-      <div class="dn">Viernes</div><div class="df">Glúteos + HIIT</div>
-      <div class="db bg">MAX QUEMA</div><div class="kcal">🔥 ~450 kcal</div>
-    </div>
-    <div class="day-card rest"><div class="dn">Sábado</div><div class="df">Caminata 30 min</div><div class="db br">ACTIVO</div></div>
-    <div class="day-card rest"><div class="dn">Domingo</div><div class="df">Descanso total</div><div class="db br">REST</div></div>
-  </div>
-
-  <div class="click-hint" id="hint-f"><span style="font-size:1.3rem">👆</span><span>Selecciona un día para ver calentamiento, supersets y finisher HIIT</span></div>
-
-  <div class="day-detail" id="detail-f">
-    <div class="detail-hdr">
-      <h2 id="detail-f-title">—</h2>
-      <span class="kcal-badge" id="detail-f-kcal">🔥 — kcal</span>
-      <button class="close-btn" onclick="closeDay('f')">✕ Cerrar</button>
-    </div>
-
-    <!-- WARMUP FEMALE -->
-    <div class="warmup-box">
-      <h3>🔥 CALENTAMIENTO ACTIVO — 10 minutos (quema desde ya)</h3>
-      <div class="warmup-grid">
-        <div class="wi"><span class="wt">3 min</span>Bicicleta o treadmill inclinación progresiva — arrancar al 55%, llegar al 70% FC</div>
+      <h3>🔥 Calentamiento activo — 10 minutos (quemar desde ya)</h3>
+      <div class="wm-grid">
+        <div class="wi"><span class="wt">3 min</span>Bicicleta o treadmill progresivo — arrancar 55%, llegar 70% FC máx</div>
         <div class="wi"><span class="wt">1 min</span>Glute bridge al aire × 20 reps — activación glúteo obligatoria</div>
         <div class="wi"><span class="wt">1 min</span>Sentadilla al aire × 15 reps con pausa 2 seg abajo</div>
-        <div class="wi"><span class="wt">1 min</span>Jumping jacks × 25 — elevar FC</div>
+        <div class="wi"><span class="wt">1 min</span>Jumping jacks × 25 — elevar frecuencia cardíaca</div>
         <div class="wi"><span class="wt">1 min</span>Estocadas en sitio × 10 por pierna</div>
-        <div class="wi"><span class="wt">1 min</span>Rotación de caderas + apertura de cadera dinámica</div>
-        <div class="wi"><span class="wt">2 min</span>Activación con banda: abducción de rodillas × 20 + caminata lateral × 10 c/lado</div>
+        <div class="wi"><span class="wt">1 min</span>Rotación de caderas + apertura dinámica</div>
+        <div class="wi"><span class="wt">2 min</span>Activación con banda: abducción × 20 + caminata lateral × 10 c/lado</div>
       </div>
     </div>
 
-    <!-- F DAY 1 — Glúteos + Isquios Supersets -->
-    <div class="day-section" id="f-day-1">
-      <div class="day-header"><h2>🍑 DÍA 1 — GLÚTEOS + ISQUIOTIBIALES</h2><span class="dhb bg">SUPERSETS</span><span class="dhi">~40 min pesas + 10 min finisher</span></div>
+    <!-- ───── DÍA 1 ───── -->
+    <div class="day-section" id="day-1">
 
       <div class="ss-group">
-        <div class="ss-header pink">SUPERSET A <span class="ss-tag">3 rondas</span><span class="ss-rest">Descanso 45s entre rondas · 0s entre ejercicios</span></div>
+        <div class="ss-hdr lila">Superset A <span class="ss-tag">4 rondas</span><span class="ss-rest">0s entre ejercicios · 45s entre rondas</span></div>
         <table class="ex-table">
-          <tr><td style="width:36px"><span class="ex-num" style="background:#2a1a2a;color:var(--pink)">A1</span></td><td><div class="ex-name">Hip thrust con barra</div><a class="yt" href="https://www.youtube.com/results?search_query=hip+thrust+barra+gluteos+tecnica" target="_blank"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Ver</a></td><td><span class="br2">12-15 reps</span></td><td class="hide-mobile"><div class="tt">Barbilla al pecho, empujar talones, contracción máxima arriba</div><div class="te">Hiperextender lumbar en posición alta</div></td></tr>
-          <tr><td><span class="ex-num" style="background:#2a1a2a;color:var(--pink)">A2</span></td><td><div class="ex-name">Abducción en máquina sentada</div><a class="yt" href="https://www.youtube.com/results?search_query=abduccion+maquina+gluteo+medio" target="_blank"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Ver</a></td><td><span class="br2">20 reps</span></td><td class="hide-mobile"><div class="tt">Movimiento lento y controlado</div><div class="te">Usar impulso / rebotar</div></td></tr>
+          <tr>
+            <td style="width:38px"><span class="ex-num" style="background:var(--lila-lt);color:var(--lila3)">A1</span></td>
+            <td>
+              <div class="ex-name">Hip thrust con barra</div>
+              <a class="yt" href="https://www.youtube.com/results?search_query=hip+thrust+barra+gluteos+tecnica" target="_blank"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Ver</a>
+            </td>
+            <td><span class="ch-reps">12-15 reps</span></td>
+            <td class="hide-sm"><div class="tt">Barbilla al pecho, empujar talones, contracción máxima arriba</div><div class="te">Hiperextender lumbar en posición alta</div></td>
+          </tr>
+          <tr>
+            <td><span class="ex-num" style="background:var(--lila-lt);color:var(--lila3)">A2</span></td>
+            <td>
+              <div class="ex-name">Abducción en máquina sentada</div>
+              <a class="yt" href="https://www.youtube.com/results?search_query=abduccion+maquina+gluteo+medio" target="_blank"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Ver</a>
+            </td>
+            <td><span class="ch-reps">20 reps</span></td>
+            <td class="hide-sm"><div class="tt">Movimiento lento y controlado</div><div class="te">Usar impulso / rebotar</div></td>
+          </tr>
         </table>
       </div>
 
       <div class="ss-group">
-        <div class="ss-header green">SUPERSET B <span class="ss-tag">3 rondas</span><span class="ss-rest">Descanso 45s entre rondas</span></div>
+        <div class="ss-hdr green">Superset B <span class="ss-tag">3 rondas</span><span class="ss-rest">0s entre ejercicios · 45s entre rondas</span></div>
         <table class="ex-table">
-          <tr><td style="width:36px"><span class="ex-num" style="background:#1a3a2a;color:var(--green)">B1</span></td><td><div class="ex-name">Peso muerto rumano con barra</div><a class="yt" href="https://www.youtube.com/results?search_query=peso+muerto+rumano+mujer+isquiotibiales" target="_blank"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Ver</a></td><td><span class="br2">10-12 reps</span></td><td class="hide-mobile"><div class="tt">Espalda neutra, caderas atrás, sentir estiramiento isquios</div><div class="te">Redondear espalda / doblar rodillas</div></td></tr>
-          <tr><td><span class="ex-num" style="background:#1a3a2a;color:var(--green)">B2</span></td><td><div class="ex-name">Curl isquiotibiales acostada</div><a class="yt" href="https://www.youtube.com/results?search_query=curl+isquiotibiales+maquina+acostada" target="_blank"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Ver</a></td><td><span class="br2">12-15 reps</span></td><td class="hide-mobile"><div class="tt">Contracción completa, caderas en almohadilla</div><div class="te">Levantar caderas para ayudar</div></td></tr>
+          <tr>
+            <td style="width:38px"><span class="ex-num" style="background:var(--green-lt);color:var(--green)">B1</span></td>
+            <td>
+              <div class="ex-name">Peso muerto rumano con barra</div>
+              <a class="yt" href="https://www.youtube.com/results?search_query=peso+muerto+rumano+mujer+isquiotibiales" target="_blank"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Ver</a>
+            </td>
+            <td><span class="ch-reps">10-12 reps</span></td>
+            <td class="hide-sm"><div class="tt">Espalda neutra, caderas atrás, sentir estiramiento isquios</div><div class="te">Redondear espalda / doblar rodillas</div></td>
+          </tr>
+          <tr>
+            <td><span class="ex-num" style="background:var(--green-lt);color:var(--green)">B2</span></td>
+            <td>
+              <div class="ex-name">Curl isquiotibiales acostada</div>
+              <a class="yt" href="https://www.youtube.com/results?search_query=curl+isquiotibiales+maquina+acostada" target="_blank"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Ver</a>
+            </td>
+            <td><span class="ch-reps">12-15 reps</span></td>
+            <td class="hide-sm"><div class="tt">Contracción completa, caderas en almohadilla</div><div class="te">Levantar caderas para ayudar</div></td>
+          </tr>
         </table>
       </div>
 
       <div class="ss-group">
-        <div class="ss-header pink">SUPERSET C <span class="ss-tag">3 rondas</span><span class="ss-rest">Descanso 30s entre rondas</span></div>
+        <div class="ss-hdr soft">Superset C <span class="ss-tag">3 rondas</span><span class="ss-rest">0s entre ejercicios · 30s entre rondas</span></div>
         <table class="ex-table">
-          <tr><td style="width:36px"><span class="ex-num" style="background:#2a1a2a;color:var(--pink)">C1</span></td><td><div class="ex-name">Sentadilla sumo con mancuerna</div><a class="yt" href="https://www.youtube.com/results?search_query=sentadilla+sumo+mancuerna+gluteos" target="_blank"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Ver</a></td><td><span class="br2">15 reps</span></td><td class="hide-mobile"><div class="tt">Puntas afuera, profundidad completa</div><div class="te">Rodillas cayendo adentro</div></td></tr>
-          <tr><td><span class="ex-num" style="background:#2a1a2a;color:var(--pink)">C2</span></td><td><div class="ex-name">Patada de glúteo en polea</div><a class="yt" href="https://www.youtube.com/results?search_query=patada+gluteo+polea+extension+cadera" target="_blank"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Ver</a></td><td><span class="br2">12 c/u</span></td><td class="hide-mobile"><div class="tt">Cadera estable, extensión completa</div><div class="te">Arco excesivo de lumbar</div></td></tr>
+          <tr>
+            <td style="width:38px"><span class="ex-num" style="background:#f0e6ff;color:#7c3fa8">C1</span></td>
+            <td>
+              <div class="ex-name">Sentadilla sumo con mancuerna</div>
+              <a class="yt" href="https://www.youtube.com/results?search_query=sentadilla+sumo+mancuerna+gluteos" target="_blank"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Ver</a>
+            </td>
+            <td><span class="ch-reps">15 reps</span></td>
+            <td class="hide-sm"><div class="tt">Puntas afuera, profundidad completa</div><div class="te">Rodillas cayendo adentro</div></td>
+          </tr>
+          <tr>
+            <td><span class="ex-num" style="background:#f0e6ff;color:#7c3fa8">C2</span></td>
+            <td>
+              <div class="ex-name">Patada de glúteo en polea</div>
+              <a class="yt" href="https://www.youtube.com/results?search_query=patada+gluteo+polea+extension+cadera" target="_blank"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Ver</a>
+            </td>
+            <td><span class="ch-reps">12 c/u</span></td>
+            <td class="hide-sm"><div class="tt">Cadera estable, extensión completa</div><div class="te">Arco excesivo de lumbar</div></td>
+          </tr>
         </table>
       </div>
 
       <div class="finisher-box">
-        <h4>🏃 FINISHER — 10 minutos · Cardio post-pesas</h4>
+        <h4>🏃 Finisher — 10 min · Post glúteos</h4>
         <div class="fin-grid">
-          <div class="fin-item"><div class="fi-name">StairMaster (opción A)</div><div class="fi-detail">10 min continuo · nivel 6-8 · activa glúteos mientras quema</div></div>
-          <div class="fin-item"><div class="fi-name">Treadmill inclinación (opción B)</div><div class="fi-detail">Inclinación 10-12% · velocidad 5.5-6 km/h · 10 min</div></div>
-          <div class="fin-item"><div class="fi-name">Bicicleta HIIT (opción C)</div><div class="fi-detail">30s sprint máximo / 30s suave · 10 rondas</div></div>
+          <div class="fin-item"><div class="fin-name">StairMaster (ideal) 🍑</div><div class="fin-detail">10 min · nivel 6-8 · activa glúteos mientras quema</div></div>
+          <div class="fin-item"><div class="fin-name">Treadmill inclinación</div><div class="fin-detail">10% inclinación · 5.5 km/h · 10 min continuo</div></div>
+          <div class="fin-item"><div class="fin-name">Bicicleta HIIT (sem 3+)</div><div class="fin-detail">30s sprint / 30s suave · 10 rondas</div></div>
         </div>
       </div>
     </div>
 
-    <!-- F DAY 2 — Upper Pull Supersets -->
-    <div class="day-section" id="f-day-2">
-      <div class="day-header"><h2>🔃 DÍA 2 — ESPALDA + HOMBROS</h2><span class="dhb bpu">SUPERSETS</span><span class="dhi">~40 min pesas + 10 min finisher</span></div>
+    <!-- ───── DÍA 2 ───── -->
+    <div class="day-section" id="day-2">
 
       <div class="ss-group">
-        <div class="ss-header blue">SUPERSET A <span class="ss-tag">3 rondas</span><span class="ss-rest">Descanso 45s</span></div>
+        <div class="ss-hdr green">Superset A <span class="ss-tag">3 rondas</span><span class="ss-rest">0s entre ejercicios · 45s entre rondas</span></div>
         <table class="ex-table">
-          <tr><td style="width:36px"><span class="ex-num" style="background:#1a2a3a;color:var(--blue)">A1</span></td><td><div class="ex-name">Jalón al pecho en polea</div><a class="yt" href="https://www.youtube.com/results?search_query=jalon+pecho+polea+mujer+tecnica" target="_blank"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Ver</a></td><td><span class="br2">12-15 reps</span></td><td class="hide-mobile"><div class="tt">Jalar con codos, pecho hacia barra</div><div class="te">Tirar solo con manos</div></td></tr>
-          <tr><td><span class="ex-num" style="background:#1a2a3a;color:var(--blue)">A2</span></td><td><div class="ex-name">Elevaciones laterales mancuernas</div><a class="yt" href="https://www.youtube.com/results?search_query=elevaciones+laterales+mancuernas+mujer" target="_blank"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Ver</a></td><td><span class="br2">15 reps</span></td><td class="hide-mobile"><div class="tt">Codo ligeramente doblado, hasta altura hombro</div><div class="te">Subir por encima del hombro</div></td></tr>
+          <tr>
+            <td style="width:38px"><span class="ex-num" style="background:var(--green-lt);color:var(--green)">A1</span></td>
+            <td><div class="ex-name">Jalón al pecho en polea</div><a class="yt" href="https://www.youtube.com/results?search_query=jalon+pecho+polea+mujer+tecnica" target="_blank"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Ver</a></td>
+            <td><span class="ch-reps">12-15 reps</span></td>
+            <td class="hide-sm"><div class="tt">Jalar con codos, pecho hacia barra</div><div class="te">Tirar solo con manos</div></td>
+          </tr>
+          <tr>
+            <td><span class="ex-num" style="background:var(--green-lt);color:var(--green)">A2</span></td>
+            <td><div class="ex-name">Elevaciones laterales mancuernas</div><a class="yt" href="https://www.youtube.com/results?search_query=elevaciones+laterales+mancuernas+mujer" target="_blank"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Ver</a></td>
+            <td><span class="ch-reps">15 reps</span></td>
+            <td class="hide-sm"><div class="tt">Codo ligeramente doblado, hasta altura hombro</div><div class="te">Subir por encima del hombro</div></td>
+          </tr>
         </table>
       </div>
 
       <div class="ss-group">
-        <div class="ss-header green">SUPERSET B <span class="ss-tag">3 rondas</span><span class="ss-rest">Descanso 45s</span></div>
+        <div class="ss-hdr lila">Superset B <span class="ss-tag">3 rondas</span><span class="ss-rest">0s entre ejercicios · 45s entre rondas</span></div>
         <table class="ex-table">
-          <tr><td style="width:36px"><span class="ex-num" style="background:#1a3a2a;color:var(--green)">B1</span></td><td><div class="ex-name">Remo sentada polea baja</div><a class="yt" href="https://www.youtube.com/results?search_query=remo+sentada+polea+baja+espalda" target="_blank"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Ver</a></td><td><span class="br2">12-15 reps</span></td><td class="hide-mobile"><div class="tt">Espalda erguida, jalar al ombligo, retracción escapular</div><div class="te">Redondear hombros</div></td></tr>
-          <tr><td><span class="ex-num" style="background:#1a3a2a;color:var(--green)">B2</span></td><td><div class="ex-name">Face pull polea</div><a class="yt" href="https://www.youtube.com/results?search_query=face+pull+polea+hombro+posterior" target="_blank"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Ver</a></td><td><span class="br2">15 reps</span></td><td class="hide-mobile"><div class="tt">Codos altos, jalar hacia cara</div><div class="te">Bajar los codos</div></td></tr>
+          <tr>
+            <td style="width:38px"><span class="ex-num" style="background:var(--lila-lt);color:var(--lila3)">B1</span></td>
+            <td><div class="ex-name">Remo sentada polea baja</div><a class="yt" href="https://www.youtube.com/results?search_query=remo+sentada+polea+baja+espalda" target="_blank"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Ver</a></td>
+            <td><span class="ch-reps">12-15 reps</span></td>
+            <td class="hide-sm"><div class="tt">Espalda erguida, jalar al ombligo, retracción escapular</div><div class="te">Redondear hombros</div></td>
+          </tr>
+          <tr>
+            <td><span class="ex-num" style="background:var(--lila-lt);color:var(--lila3)">B2</span></td>
+            <td><div class="ex-name">Face pull polea</div><a class="yt" href="https://www.youtube.com/results?search_query=face+pull+polea+hombro+posterior" target="_blank"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Ver</a></td>
+            <td><span class="ch-reps">15 reps</span></td>
+            <td class="hide-sm"><div class="tt">Codos altos, jalar hacia cara</div><div class="te">Bajar los codos</div></td>
+          </tr>
         </table>
       </div>
 
       <div class="ss-group">
-        <div class="ss-header blue">SUPERSET C <span class="ss-tag">3 rondas</span><span class="ss-rest">Descanso 45s</span></div>
+        <div class="ss-hdr soft">Superset C <span class="ss-tag">3 rondas</span><span class="ss-rest">0s entre ejercicios · 45s entre rondas</span></div>
         <table class="ex-table">
-          <tr><td style="width:36px"><span class="ex-num" style="background:#1a2a3a;color:var(--blue)">C1</span></td><td><div class="ex-name">Remo mancuerna un brazo</div><a class="yt" href="https://www.youtube.com/results?search_query=remo+mancuerna+un+brazo+mujer" target="_blank"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Ver</a></td><td><span class="br2">12 c/u</span></td><td class="hide-mobile"><div class="tt">Espalda plana, codo alto al jalar</div><div class="te">Rotar torso excesivamente</div></td></tr>
-          <tr><td><span class="ex-num" style="background:#1a2a3a;color:var(--blue)">C2</span></td><td><div class="ex-name">Press militar mancuernas sentada</div><a class="yt" href="https://www.youtube.com/results?search_query=press+militar+mancuernas+sentada+mujer" target="_blank"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Ver</a></td><td><span class="br2">12 reps</span></td><td class="hide-mobile"><div class="tt">Core activado, empuje vertical</div><div class="te">Arquear espalda</div></td></tr>
+          <tr>
+            <td style="width:38px"><span class="ex-num" style="background:#f0e6ff;color:#7c3fa8">C1</span></td>
+            <td><div class="ex-name">Remo mancuerna un brazo</div><a class="yt" href="https://www.youtube.com/results?search_query=remo+mancuerna+un+brazo+mujer" target="_blank"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Ver</a></td>
+            <td><span class="ch-reps">12 c/u</span></td>
+            <td class="hide-sm"><div class="tt">Espalda plana, codo alto al jalar</div><div class="te">Rotar torso excesivamente</div></td>
+          </tr>
+          <tr>
+            <td><span class="ex-num" style="background:#f0e6ff;color:#7c3fa8">C2</span></td>
+            <td><div class="ex-name">Press militar mancuernas sentada</div><a class="yt" href="https://www.youtube.com/results?search_query=press+militar+mancuernas+sentada+mujer" target="_blank"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Ver</a></td>
+            <td><span class="ch-reps">12 reps</span></td>
+            <td class="hide-sm"><div class="tt">Core activado, empuje vertical</div><div class="te">Arquear espalda</div></td>
+          </tr>
         </table>
       </div>
 
       <div class="ss-group">
-        <div class="ss-header green">TRISET D — BRAZOS <span class="ss-tag">3 rondas</span><span class="ss-rest">Descanso 30s</span></div>
+        <div class="ss-hdr green">Triset D — Brazos <span class="ss-tag">3 rondas</span><span class="ss-rest">0s entre ejercicios · 30s entre rondas</span></div>
         <table class="ex-table">
-          <tr><td style="width:36px"><span class="ex-num" style="background:#1a3a2a;color:var(--green)">D1</span></td><td><div class="ex-name">Curl alterno mancuernas</div><a class="yt" href="https://www.youtube.com/results?search_query=curl+alternado+biceps+mujer" target="_blank"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Ver</a></td><td><span class="br2">12 c/u</span></td><td class="hide-mobile"><div class="tt">Supinación completa, codos fijos</div><div class="te">Balancear torso</div></td></tr>
-          <tr><td><span class="ex-num" style="background:#1a3a2a;color:var(--green)">D2</span></td><td><div class="ex-name">Extensión tríceps polea cuerda</div><a class="yt" href="https://www.youtube.com/results?search_query=extension+triceps+cuerda+polea+mujer" target="_blank"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Ver</a></td><td><span class="br2">15 reps</span></td><td class="hide-mobile"><div class="tt">Codos fijos, separar cuerda al final</div><div class="te">Mover codos hacia adelante</div></td></tr>
-          <tr><td><span class="ex-num" style="background:#1a3a2a;color:var(--green)">D3</span></td><td><div class="ex-name">Plancha frontal</div><a class="yt" href="https://www.youtube.com/results?search_query=plancha+frontal+core+mujer" target="_blank"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Ver</a></td><td><span class="br2">30 seg</span></td><td class="hide-mobile"><div class="tt">Cuerpo recto, glúteos contraídos</div><div class="te">Cadera arriba o abajo</div></td></tr>
+          <tr>
+            <td style="width:38px"><span class="ex-num" style="background:var(--green-lt);color:var(--green)">D1</span></td>
+            <td><div class="ex-name">Curl alterno mancuernas</div><a class="yt" href="https://www.youtube.com/results?search_query=curl+alternado+biceps+mujer" target="_blank"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Ver</a></td>
+            <td><span class="ch-reps">12 c/u</span></td>
+            <td class="hide-sm"><div class="tt">Supinación completa, codos fijos</div><div class="te">Balancear torso</div></td>
+          </tr>
+          <tr>
+            <td><span class="ex-num" style="background:var(--green-lt);color:var(--green)">D2</span></td>
+            <td><div class="ex-name">Extensión tríceps polea cuerda</div><a class="yt" href="https://www.youtube.com/results?search_query=extension+triceps+cuerda+polea+mujer" target="_blank"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Ver</a></td>
+            <td><span class="ch-reps">15 reps</span></td>
+            <td class="hide-sm"><div class="tt">Codos fijos, separar cuerda al final</div><div class="te">Mover codos hacia adelante</div></td>
+          </tr>
+          <tr>
+            <td><span class="ex-num" style="background:var(--green-lt);color:var(--green)">D3</span></td>
+            <td><div class="ex-name">Plancha frontal</div><a class="yt" href="https://www.youtube.com/results?search_query=plancha+frontal+core+mujer" target="_blank"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Ver</a></td>
+            <td><span class="ch-reps">30 seg</span></td>
+            <td class="hide-sm"><div class="tt">Cuerpo recto, glúteos contraídos</div><div class="te">Cadera arriba o abajo</div></td>
+          </tr>
         </table>
       </div>
 
       <div class="finisher-box">
-        <h4>🏃 FINISHER — 10 minutos</h4>
+        <h4>🏃 Finisher — 10 min · Post espalda/hombros</h4>
         <div class="fin-grid">
-          <div class="fin-item"><div class="fi-name">Jump rope / cuerda</div><div class="fi-detail">30s salto rápido / 15s descanso · 13 rondas · ~150 kcal</div></div>
-          <div class="fin-item"><div class="fi-name">Elliptical intervals</div><div class="fi-detail">1 min resistencia alta / 1 min suave · 5 ciclos · bajo impacto articular</div></div>
-          <div class="fin-item"><div class="fi-name">Bicicleta tabata</div><div class="fi-detail">20s máximo / 10s descanso · 20 rondas (10 min)</div></div>
+          <div class="fin-item"><div class="fin-name">Jump rope / cuerda</div><div class="fin-detail">30s salto / 15s descanso · 13 rondas · ~150 kcal</div></div>
+          <div class="fin-item"><div class="fin-name">Elliptical intervals</div><div class="fin-detail">1 min alto / 1 min suave · 5 ciclos · bajo impacto</div></div>
+          <div class="fin-item"><div class="fin-name">Bicicleta tabata (sem 3+)</div><div class="fin-detail">20s máximo / 10s descanso · 20 rondas</div></div>
         </div>
       </div>
     </div>
 
-    <!-- F DAY 3 — Full Body Circuito MAX QUEMA -->
-    <div class="day-section" id="f-day-3">
-      <div class="day-header"><h2>⚡ DÍA 3 — FULL BODY CIRCUITO</h2><span class="dhb bf">MAX QUEMA</span><span class="dhi">Día más intenso · ~430 kcal</span></div>
+    <!-- ───── DÍA 3 ───── -->
+    <div class="day-section" id="day-3">
 
-      <div style="background:#1a1408;border:1px solid #fb923c33;border-radius:8px;padding:11px 14px;margin-bottom:12px;font-size:.8rem;color:var(--orange);">
-        ⚡ <strong>Formato circuito:</strong> Completar los 5 ejercicios seguidos sin descanso = 1 ronda. Descanso 60 seg entre rondas. 4 rondas totales. FC elevada todo el tiempo.
+      <div class="circuit-info">
+        ⚡ <strong>Formato circuito:</strong> 5 ejercicios seguidos sin descanso = 1 ronda · Descanso 60 seg entre rondas · 4 rondas totales · FC elevada todo el tiempo
       </div>
 
       <div class="ss-group">
-        <div class="ss-header orange">CIRCUITO — 4 RONDAS <span class="ss-tag">Sin descanso entre ejercicios</span><span class="ss-rest">60s entre rondas completas</span></div>
+        <div class="ss-hdr peach">Circuito — 4 Rondas <span class="ss-tag">Sin descanso entre ejercicios</span><span class="ss-rest">60s entre rondas completas</span></div>
         <table class="ex-table">
-          <tr><td style="width:36px"><span class="ex-num" style="background:#2a1a08;color:var(--orange)">1</span></td><td><div class="ex-name">Sentadilla goblet con mancuerna</div><a class="yt" href="https://www.youtube.com/results?search_query=sentadilla+goblet+mujer+tecnica" target="_blank"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Ver</a></td><td><span class="br2">15 reps</span></td><td class="hide-mobile" style="color:var(--muted)">Cuádriceps, glúteos</td></tr>
-          <tr><td><span class="ex-num" style="background:#2a1a08;color:var(--orange)">2</span></td><td><div class="ex-name">Remo mancuernas de pie</div><a class="yt" href="https://www.youtube.com/results?search_query=remo+mancuernas+pie+espalda+mujer" target="_blank"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Ver</a></td><td><span class="br2">12 reps</span></td><td class="hide-mobile" style="color:var(--muted)">Espalda, bíceps</td></tr>
-          <tr><td><span class="ex-num" style="background:#2a1a08;color:var(--orange)">3</span></td><td><div class="ex-name">Zancadas alternadas con mancuernas</div><a class="yt" href="https://www.youtube.com/results?search_query=zancadas+mancuernas+mujer+tecnica" target="_blank"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Ver</a></td><td><span class="br2">10 c/u</span></td><td class="hide-mobile" style="color:var(--muted)">Piernas, glúteos, equilibrio</td></tr>
-          <tr><td><span class="ex-num" style="background:#2a1a08;color:var(--orange)">4</span></td><td><div class="ex-name">Press mancuernas de pie</div><a class="yt" href="https://www.youtube.com/results?search_query=press+mancuernas+pie+hombros+mujer" target="_blank"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Ver</a></td><td><span class="br2">12 reps</span></td><td class="hide-mobile" style="color:var(--muted)">Hombros, tríceps</td></tr>
-          <tr><td><span class="ex-num" style="background:#2a1a08;color:var(--orange)">5</span></td><td><div class="ex-name">Mountain climbers</div><a class="yt" href="https://www.youtube.com/results?search_query=mountain+climbers+tecnica+principiante" target="_blank"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Ver</a></td><td><span class="br2">20 reps</span></td><td class="hide-mobile" style="color:var(--muted)">Core, cardio, cuerpo completo</td></tr>
+          <tr>
+            <td style="width:38px"><span class="ex-num" style="background:var(--orange-lt);color:var(--orange)">1</span></td>
+            <td><div class="ex-name">Sentadilla goblet con mancuerna</div><a class="yt" href="https://www.youtube.com/results?search_query=sentadilla+goblet+mujer+tecnica" target="_blank"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Ver</a></td>
+            <td><span class="ch-reps">15 reps</span></td>
+            <td class="hide-sm" style="color:var(--muted)">Cuádriceps, glúteos</td>
+          </tr>
+          <tr>
+            <td><span class="ex-num" style="background:var(--orange-lt);color:var(--orange)">2</span></td>
+            <td><div class="ex-name">Remo mancuernas de pie</div><a class="yt" href="https://www.youtube.com/results?search_query=remo+mancuernas+pie+espalda+mujer" target="_blank"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Ver</a></td>
+            <td><span class="ch-reps">12 reps</span></td>
+            <td class="hide-sm" style="color:var(--muted)">Espalda, bíceps</td>
+          </tr>
+          <tr>
+            <td><span class="ex-num" style="background:var(--orange-lt);color:var(--orange)">3</span></td>
+            <td><div class="ex-name">Zancadas alternadas con mancuernas</div><a class="yt" href="https://www.youtube.com/results?search_query=zancadas+mancuernas+mujer+tecnica" target="_blank"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Ver</a></td>
+            <td><span class="ch-reps">10 c/u</span></td>
+            <td class="hide-sm" style="color:var(--muted)">Piernas, glúteos, equilibrio</td>
+          </tr>
+          <tr>
+            <td><span class="ex-num" style="background:var(--orange-lt);color:var(--orange)">4</span></td>
+            <td><div class="ex-name">Press mancuernas de pie</div><a class="yt" href="https://www.youtube.com/results?search_query=press+mancuernas+pie+hombros+mujer" target="_blank"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Ver</a></td>
+            <td><span class="ch-reps">12 reps</span></td>
+            <td class="hide-sm" style="color:var(--muted)">Hombros, tríceps</td>
+          </tr>
+          <tr>
+            <td><span class="ex-num" style="background:var(--orange-lt);color:var(--orange)">5</span></td>
+            <td><div class="ex-name">Mountain climbers</div><a class="yt" href="https://www.youtube.com/results?search_query=mountain+climbers+tecnica+principiante" target="_blank"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Ver</a></td>
+            <td><span class="ch-reps">20 reps</span></td>
+            <td class="hide-sm" style="color:var(--muted)">Core, cardio, cuerpo completo</td>
+          </tr>
         </table>
       </div>
 
       <div class="finisher-box">
-        <h4>🏃 FINISHER HIIT — 10 minutos · El más intenso de la semana</h4>
+        <h4>🏃 Finisher HIIT — 10 min · El más intenso de la semana</h4>
         <div class="fin-grid">
-          <div class="fin-item"><div class="fi-name">Semana 1-2: Cardio moderado</div><div class="fi-detail">Treadmill 5.5 km/h inclinación 8% · 10 min continuo</div></div>
-          <div class="fin-item"><div class="fi-name">Semana 3-4: HIIT básico</div><div class="fi-detail">30s rápido / 30s suave · treadmill o bicicleta · 10 rondas</div></div>
-          <div class="fin-item"><div class="fi-name">Semana 5+: HIIT avanzado</div><div class="fi-detail">40s sprint / 20s descanso · 12 rondas · máxima quema</div></div>
+          <div class="fin-item"><div class="fin-name">Semana 1-2: Cardio moderado</div><div class="fin-detail">Treadmill 5.5 km/h inclinación 8% · 10 min continuo</div></div>
+          <div class="fin-item"><div class="fin-name">Semana 3-4: HIIT básico</div><div class="fin-detail">30s rápido / 30s suave · bicicleta o treadmill · 10 rondas</div></div>
+          <div class="fin-item"><div class="fin-name">Semana 5+: HIIT avanzado</div><div class="fin-detail">40s sprint / 20s descanso · 12 rondas · máxima quema</div></div>
         </div>
       </div>
     </div>
 
-    <!-- F DAY 4 — Cuadriceps + Core -->
-    <div class="day-section" id="f-day-4">
-      <div class="day-header"><h2>🦵 DÍA 4 — CUÁDRICEPS + CORE</h2><span class="dhb bl">SUPERSETS</span><span class="dhi">~40 min pesas + 10 min finisher</span></div>
+    <!-- ───── DÍA 4 ───── -->
+    <div class="day-section" id="day-4">
 
       <div class="ss-group">
-        <div class="ss-header purple">SUPERSET A <span class="ss-tag">4 rondas</span><span class="ss-rest">Descanso 45s</span></div>
+        <div class="ss-hdr lila">Superset A <span class="ss-tag">4 rondas</span><span class="ss-rest">0s entre ejercicios · 45s entre rondas</span></div>
         <table class="ex-table">
-          <tr><td style="width:36px"><span class="ex-num" style="background:#18102a;color:#c084fc">A1</span></td><td><div class="ex-name">Sentadilla barra o goblet</div><a class="yt" href="https://www.youtube.com/results?search_query=sentadilla+goblet+cuadriceps+mujer" target="_blank"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Ver</a></td><td><span class="br2">12-15 reps</span></td><td class="hide-mobile"><div class="tt">Pecho arriba, rodillas sobre pies, 90° profundidad</div><div class="te">Rodillas adentro (valgus)</div></td></tr>
-          <tr><td><span class="ex-num" style="background:#18102a;color:#c084fc">A2</span></td><td><div class="ex-name">Extensión cuádriceps máquina</div><a class="yt" href="https://www.youtube.com/results?search_query=extension+cuadriceps+maquina+mujer" target="_blank"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Ver</a></td><td><span class="br2">15 reps</span></td><td class="hide-mobile"><div class="tt">Extensión completa, contracción en cima</div><div class="te">Balancear cuerpo</div></td></tr>
+          <tr>
+            <td style="width:38px"><span class="ex-num" style="background:var(--lila-lt);color:var(--lila3)">A1</span></td>
+            <td><div class="ex-name">Sentadilla barra o goblet</div><a class="yt" href="https://www.youtube.com/results?search_query=sentadilla+goblet+cuadriceps+mujer" target="_blank"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Ver</a></td>
+            <td><span class="ch-reps">12-15 reps</span></td>
+            <td class="hide-sm"><div class="tt">Pecho arriba, rodillas sobre pies, 90° profundidad</div><div class="te">Rodillas adentro (valgus)</div></td>
+          </tr>
+          <tr>
+            <td><span class="ex-num" style="background:var(--lila-lt);color:var(--lila3)">A2</span></td>
+            <td><div class="ex-name">Extensión cuádriceps máquina</div><a class="yt" href="https://www.youtube.com/results?search_query=extension+cuadriceps+maquina+mujer" target="_blank"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Ver</a></td>
+            <td><span class="ch-reps">15 reps</span></td>
+            <td class="hide-sm"><div class="tt">Extensión completa, contracción en cima</div><div class="te">Balancear cuerpo</div></td>
+          </tr>
         </table>
       </div>
 
       <div class="ss-group">
-        <div class="ss-header purple">SUPERSET B <span class="ss-tag">3 rondas</span><span class="ss-rest">Descanso 45s</span></div>
+        <div class="ss-hdr soft">Superset B <span class="ss-tag">3 rondas</span><span class="ss-rest">0s entre ejercicios · 45s entre rondas</span></div>
         <table class="ex-table">
-          <tr><td style="width:36px"><span class="ex-num" style="background:#18102a;color:#c084fc">B1</span></td><td><div class="ex-name">Prensa de pierna 45°</div><a class="yt" href="https://www.youtube.com/results?search_query=prensa+pierna+mujer+tecnica" target="_blank"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Ver</a></td><td><span class="br2">15 reps</span></td><td class="hide-mobile"><div class="tt">Pies ancho hombros, rango completo</div><div class="te">Despegar glúteos / bloquear rodillas</div></td></tr>
-          <tr><td><span class="ex-num" style="background:#18102a;color:#c084fc">B2</span></td><td><div class="ex-name">Elevación de talones en máquina</div><a class="yt" href="https://www.youtube.com/results?search_query=elevacion+talones+gemelos+maquina" target="_blank"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Ver</a></td><td><span class="br2">20 reps</span></td><td class="hide-mobile"><div class="tt">Rango completo, pausa 1s arriba</div><div class="te">Rebotar en posición baja</div></td></tr>
+          <tr>
+            <td style="width:38px"><span class="ex-num" style="background:#f0e6ff;color:#7c3fa8">B1</span></td>
+            <td><div class="ex-name">Prensa de pierna 45°</div><a class="yt" href="https://www.youtube.com/results?search_query=prensa+pierna+mujer+tecnica" target="_blank"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Ver</a></td>
+            <td><span class="ch-reps">15 reps</span></td>
+            <td class="hide-sm"><div class="tt">Pies ancho hombros, rango completo</div><div class="te">Despegar glúteos / bloquear rodillas</div></td>
+          </tr>
+          <tr>
+            <td><span class="ex-num" style="background:#f0e6ff;color:#7c3fa8">B2</span></td>
+            <td><div class="ex-name">Elevación de talones en máquina</div><a class="yt" href="https://www.youtube.com/results?search_query=elevacion+talones+gemelos+maquina" target="_blank"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Ver</a></td>
+            <td><span class="ch-reps">20 reps</span></td>
+            <td class="hide-sm"><div class="tt">Rango completo, pausa 1s arriba</div><div class="te">Rebotar en posición baja</div></td>
+          </tr>
         </table>
       </div>
 
       <div class="ss-group">
-        <div class="ss-header purple">SUPERSET C <span class="ss-tag">3 rondas</span><span class="ss-rest">Descanso 45s</span></div>
+        <div class="ss-hdr lila">Superset C <span class="ss-tag">3 rondas</span><span class="ss-rest">0s entre ejercicios · 45s entre rondas</span></div>
         <table class="ex-table">
-          <tr><td style="width:36px"><span class="ex-num" style="background:#18102a;color:#c084fc">C1</span></td><td><div class="ex-name">Sentadilla búlgara</div><a class="yt" href="https://www.youtube.com/results?search_query=sentadilla+bulgara+split+squat+mujer" target="_blank"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Ver</a></td><td><span class="br2">10 c/u</span></td><td class="hide-mobile"><div class="tt">Pie trasero en banco, descender vertical</div><div class="te">Inclinar torso excesivamente</div></td></tr>
-          <tr><td><span class="ex-num" style="background:#18102a;color:#c084fc">C2</span></td><td><div class="ex-name">Zancada caminando mancuernas</div><a class="yt" href="https://www.youtube.com/results?search_query=zancada+caminando+mancuernas+mujer" target="_blank"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Ver</a></td><td><span class="br2">10 c/u</span></td><td class="hide-mobile"><div class="tt">Rodilla delantera sobre pie, torso erguido</div><div class="te">Rodilla pasar la punta del pie</div></td></tr>
+          <tr>
+            <td style="width:38px"><span class="ex-num" style="background:var(--lila-lt);color:var(--lila3)">C1</span></td>
+            <td><div class="ex-name">Sentadilla búlgara</div><a class="yt" href="https://www.youtube.com/results?search_query=sentadilla+bulgara+split+squat+mujer" target="_blank"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Ver</a></td>
+            <td><span class="ch-reps">10 c/u</span></td>
+            <td class="hide-sm"><div class="tt">Pie trasero en banco, descender vertical</div><div class="te">Inclinar torso excesivamente</div></td>
+          </tr>
+          <tr>
+            <td><span class="ex-num" style="background:var(--lila-lt);color:var(--lila3)">C2</span></td>
+            <td><div class="ex-name">Zancada caminando mancuernas</div><a class="yt" href="https://www.youtube.com/results?search_query=zancada+caminando+mancuernas+mujer" target="_blank"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Ver</a></td>
+            <td><span class="ch-reps">10 c/u</span></td>
+            <td class="hide-sm"><div class="tt">Rodilla delantera sobre pie, torso erguido</div><div class="te">Rodilla pasar la punta del pie</div></td>
+          </tr>
         </table>
       </div>
 
       <div class="ss-group">
-        <div class="ss-header yellow">TRISET CORE <span class="ss-tag">3 rondas</span><span class="ss-rest">Descanso 30s</span></div>
+        <div class="ss-hdr yellow">Triset Core <span class="ss-tag">3 rondas</span><span class="ss-rest">0s entre ejercicios · 30s entre rondas</span></div>
         <table class="ex-table">
-          <tr><td style="width:36px"><span class="ex-num" style="background:#1a1508;color:var(--yellow)">D1</span></td><td><div class="ex-name">Crunch en máquina</div><a class="yt" href="https://www.youtube.com/results?search_query=crunch+maquina+abdominales+mujer" target="_blank"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Ver</a></td><td><span class="br2">15 reps</span></td><td class="hide-mobile"><div class="tt">Flexión de columna, exhalar al subir</div><div class="te">Tirar con cuello</div></td></tr>
-          <tr><td><span class="ex-num" style="background:#1a1508;color:var(--yellow)">D2</span></td><td><div class="ex-name">Plancha lateral</div><a class="yt" href="https://www.youtube.com/results?search_query=plancha+lateral+core+oblicuos+mujer" target="_blank"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Ver</a></td><td><span class="br2">20s c/lado</span></td><td class="hide-mobile"><div class="tt">Cadera arriba, cuerpo en línea recta</div><div class="te">Cadera cayendo</div></td></tr>
-          <tr><td><span class="ex-num" style="background:#1a1508;color:var(--yellow)">D3</span></td><td><div class="ex-name">Bird-dog</div><a class="yt" href="https://www.youtube.com/results?search_query=bird+dog+core+equilibrio+mujer" target="_blank"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Ver</a></td><td><span class="br2">10 c/lado</span></td><td class="hide-mobile"><div class="tt">Columna neutra, extensión lenta y controlada</div><div class="te">Rotar caderas al extender</div></td></tr>
+          <tr>
+            <td style="width:38px"><span class="ex-num" style="background:var(--yellow-lt);color:var(--yellow)">D1</span></td>
+            <td><div class="ex-name">Crunch en máquina</div><a class="yt" href="https://www.youtube.com/results?search_query=crunch+maquina+abdominales+mujer" target="_blank"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Ver</a></td>
+            <td><span class="ch-reps">15 reps</span></td>
+            <td class="hide-sm"><div class="tt">Flexión de columna, exhalar al subir</div><div class="te">Tirar con cuello</div></td>
+          </tr>
+          <tr>
+            <td><span class="ex-num" style="background:var(--yellow-lt);color:var(--yellow)">D2</span></td>
+            <td><div class="ex-name">Plancha lateral</div><a class="yt" href="https://www.youtube.com/results?search_query=plancha+lateral+core+oblicuos+mujer" target="_blank"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Ver</a></td>
+            <td><span class="ch-reps">20s c/lado</span></td>
+            <td class="hide-sm"><div class="tt">Cadera arriba, cuerpo en línea recta</div><div class="te">Cadera cayendo</div></td>
+          </tr>
+          <tr>
+            <td><span class="ex-num" style="background:var(--yellow-lt);color:var(--yellow)">D3</span></td>
+            <td><div class="ex-name">Bird-dog</div><a class="yt" href="https://www.youtube.com/results?search_query=bird+dog+core+equilibrio+mujer" target="_blank"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Ver</a></td>
+            <td><span class="ch-reps">10 c/lado</span></td>
+            <td class="hide-sm"><div class="tt">Columna neutra, extensión lenta</div><div class="te">Rotar caderas al extender</div></td>
+          </tr>
         </table>
       </div>
 
       <div class="finisher-box">
-        <h4>🏃 FINISHER — 10 minutos · Post piernas</h4>
+        <h4>🏃 Finisher — 10 min · Post piernas</h4>
         <div class="fin-grid">
-          <div class="fin-item"><div class="fi-name">Elliptical (recomendado)</div><div class="fi-detail">Bajo impacto post-piernas · resistencia media · 10 min continuo</div></div>
-          <div class="fin-item"><div class="fi-name">Bicicleta estática intervals</div><div class="fi-detail">1 min resistencia alta / 1 min suave · 5 ciclos</div></div>
-          <div class="fin-item"><div class="fi-name">Caminata inclinación alta</div><div class="fi-detail">Treadmill 12% inclinación · 5 km/h · 10 min · activa glúteos</div></div>
+          <div class="fin-item"><div class="fin-name">Elliptical (recomendado)</div><div class="fin-detail">Bajo impacto post-piernas · resistencia media · 10 min continuo</div></div>
+          <div class="fin-item"><div class="fin-name">Bicicleta intervals</div><div class="fin-detail">1 min resistencia alta / 1 min suave · 5 ciclos</div></div>
+          <div class="fin-item"><div class="fin-name">Caminata inclinación alta</div><div class="fin-detail">Treadmill 12% · 5 km/h · 10 min · activa glúteos</div></div>
         </div>
       </div>
     </div>
 
-    <!-- F DAY 5 — Glúteos + HIIT MAX -->
-    <div class="day-section" id="f-day-5">
-      <div class="day-header"><h2>🔥 DÍA 5 — GLÚTEOS + HIIT MÁXIMO</h2><span class="dhb bg">MAX QUEMA</span><span class="dhi">Día más completo · ~450 kcal</span></div>
-
-      <div style="background:#1a0a0f;border:1px solid #f74f9e33;border-radius:8px;padding:11px 14px;margin-bottom:12px;font-size:.8rem;color:var(--pink);">
-        🍑 <strong>Día rey:</strong> Glúteos activados con pesas + finisher HIIT de 15 minutos. La combinación de mayor quema de la semana.
-      </div>
+    <!-- ───── DÍA 5 ───── -->
+    <div class="day-section" id="day-5">
 
       <div class="ss-group">
-        <div class="ss-header pink">SUPERSET A <span class="ss-tag">4 rondas</span><span class="ss-rest">Descanso 40s</span></div>
+        <div class="ss-hdr lila">Superset A <span class="ss-tag">4 rondas</span><span class="ss-rest">0s entre ejercicios · 40s entre rondas</span></div>
         <table class="ex-table">
-          <tr><td style="width:36px"><span class="ex-num" style="background:#2a1a2a;color:var(--pink)">A1</span></td><td><div class="ex-name">Hip thrust con barra</div><a class="yt" href="https://www.youtube.com/results?search_query=hip+thrust+barra+gluteos+tecnica" target="_blank"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Ver</a></td><td><span class="br2">12-15 reps</span></td><td class="hide-mobile"><div class="tt">Barbilla al pecho, contracción máxima</div><div class="te">Hiperextender lumbar</div></td></tr>
-          <tr><td><span class="ex-num" style="background:#2a1a2a;color:var(--pink)">A2</span></td><td><div class="ex-name">Sentadilla sumo con mancuerna</div><a class="yt" href="https://www.youtube.com/results?search_query=sentadilla+sumo+mancuerna+gluteos+adductores" target="_blank"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Ver</a></td><td><span class="br2">15 reps</span></td><td class="hide-mobile"><div class="tt">Profundidad completa, puntas afuera</div><div class="te">Rodillas adentro</div></td></tr>
+          <tr>
+            <td style="width:38px"><span class="ex-num" style="background:var(--lila-lt);color:var(--lila3)">A1</span></td>
+            <td><div class="ex-name">Hip thrust con barra</div><a class="yt" href="https://www.youtube.com/results?search_query=hip+thrust+barra+gluteos+tecnica" target="_blank"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Ver</a></td>
+            <td><span class="ch-reps">12-15 reps</span></td>
+            <td class="hide-sm"><div class="tt">Barbilla al pecho, contracción máxima</div><div class="te">Hiperextender lumbar</div></td>
+          </tr>
+          <tr>
+            <td><span class="ex-num" style="background:var(--lila-lt);color:var(--lila3)">A2</span></td>
+            <td><div class="ex-name">Sentadilla sumo con mancuerna</div><a class="yt" href="https://www.youtube.com/results?search_query=sentadilla+sumo+mancuerna+gluteos+adductores" target="_blank"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Ver</a></td>
+            <td><span class="ch-reps">15 reps</span></td>
+            <td class="hide-sm"><div class="tt">Profundidad completa, puntas afuera</div><div class="te">Rodillas adentro</div></td>
+          </tr>
         </table>
       </div>
 
       <div class="ss-group">
-        <div class="ss-header pink">SUPERSET B <span class="ss-tag">3 rondas</span><span class="ss-rest">Descanso 40s</span></div>
+        <div class="ss-hdr soft">Superset B <span class="ss-tag">3 rondas</span><span class="ss-rest">0s entre ejercicios · 40s entre rondas</span></div>
         <table class="ex-table">
-          <tr><td style="width:36px"><span class="ex-num" style="background:#2a1a2a;color:var(--pink)">B1</span></td><td><div class="ex-name">Patada de glúteo polea</div><a class="yt" href="https://www.youtube.com/results?search_query=patada+gluteo+polea+extension+cadera" target="_blank"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Ver</a></td><td><span class="br2">15 c/u</span></td><td class="hide-mobile"><div class="tt">Cadera estable, extensión completa</div><div class="te">Arco lumbar excesivo</div></td></tr>
-          <tr><td><span class="ex-num" style="background:#2a1a2a;color:var(--pink)">B2</span></td><td><div class="ex-name">Abducción máquina sentada</div><a class="yt" href="https://www.youtube.com/results?search_query=abduccion+maquina+gluteo+medio+mujer" target="_blank"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Ver</a></td><td><span class="br2">20 reps</span></td><td class="hide-mobile"><div class="tt">Lento y controlado</div><div class="te">Rebotar</div></td></tr>
+          <tr>
+            <td style="width:38px"><span class="ex-num" style="background:#f0e6ff;color:#7c3fa8">B1</span></td>
+            <td><div class="ex-name">Patada de glúteo polea</div><a class="yt" href="https://www.youtube.com/results?search_query=patada+gluteo+polea+extension+cadera" target="_blank"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Ver</a></td>
+            <td><span class="ch-reps">15 c/u</span></td>
+            <td class="hide-sm"><div class="tt">Cadera estable, extensión completa</div><div class="te">Arco lumbar excesivo</div></td>
+          </tr>
+          <tr>
+            <td><span class="ex-num" style="background:#f0e6ff;color:#7c3fa8">B2</span></td>
+            <td><div class="ex-name">Abducción máquina sentada</div><a class="yt" href="https://www.youtube.com/results?search_query=abduccion+maquina+gluteo+medio+mujer" target="_blank"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Ver</a></td>
+            <td><span class="ch-reps">20 reps</span></td>
+            <td class="hide-sm"><div class="tt">Lento y controlado</div><div class="te">Rebotar</div></td>
+          </tr>
         </table>
       </div>
 
       <div class="ss-group">
-        <div class="ss-header yellow">CIRCUITO CORE <span class="ss-tag">3 rondas</span><span class="ss-rest">Descanso 30s entre rondas</span></div>
+        <div class="ss-hdr yellow">Circuito Core <span class="ss-tag">3 rondas</span><span class="ss-rest">0s entre ejercicios · 30s entre rondas</span></div>
         <table class="ex-table">
-          <tr><td style="width:36px"><span class="ex-num" style="background:#1a1508;color:var(--yellow)">C1</span></td><td><div class="ex-name">Plancha frontal</div><a class="yt" href="https://www.youtube.com/results?search_query=plancha+frontal+core+mujer+tecnica" target="_blank"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Ver</a></td><td><span class="br2">40 seg</span></td><td class="hide-mobile" style="color:var(--muted)">Core profundo</td></tr>
-          <tr><td><span class="ex-num" style="background:#1a1508;color:var(--yellow)">C2</span></td><td><div class="ex-name">Plancha lateral</div><a class="yt" href="https://www.youtube.com/results?search_query=plancha+lateral+oblicuos+mujer" target="_blank"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Ver</a></td><td><span class="br2">20s c/lado</span></td><td class="hide-mobile" style="color:var(--muted)">Oblicuos</td></tr>
-          <tr><td><span class="ex-num" style="background:#1a1508;color:var(--yellow)">C3</span></td><td><div class="ex-name">Mountain climbers</div><a class="yt" href="https://www.youtube.com/results?search_query=mountain+climbers+core+cardio+mujer" target="_blank"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Ver</a></td><td><span class="br2">20 reps</span></td><td class="hide-mobile" style="color:var(--muted)">Core + cardio</td></tr>
+          <tr>
+            <td style="width:38px"><span class="ex-num" style="background:var(--yellow-lt);color:var(--yellow)">C1</span></td>
+            <td><div class="ex-name">Plancha frontal</div><a class="yt" href="https://www.youtube.com/results?search_query=plancha+frontal+core+mujer+tecnica" target="_blank"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Ver</a></td>
+            <td><span class="ch-reps">40 seg</span></td>
+            <td class="hide-sm" style="color:var(--muted)">Core profundo</td>
+          </tr>
+          <tr>
+            <td><span class="ex-num" style="background:var(--yellow-lt);color:var(--yellow)">C2</span></td>
+            <td><div class="ex-name">Plancha lateral</div><a class="yt" href="https://www.youtube.com/results?search_query=plancha+lateral+oblicuos+mujer" target="_blank"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Ver</a></td>
+            <td><span class="ch-reps">20s c/lado</span></td>
+            <td class="hide-sm" style="color:var(--muted)">Oblicuos</td>
+          </tr>
+          <tr>
+            <td><span class="ex-num" style="background:var(--yellow-lt);color:var(--yellow)">C3</span></td>
+            <td><div class="ex-name">Mountain climbers</div><a class="yt" href="https://www.youtube.com/results?search_query=mountain+climbers+core+cardio+mujer" target="_blank"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Ver</a></td>
+            <td><span class="ch-reps">20 reps</span></td>
+            <td class="hide-sm" style="color:var(--muted)">Core + cardio</td>
+          </tr>
         </table>
       </div>
 
       <div class="finisher-box">
-        <h4>🔥 FINISHER HIIT — 15 minutos · Máxima quema de la semana</h4>
+        <h4>🔥 Finisher HIIT — 15 min · Máxima quema de la semana</h4>
         <div class="fin-grid">
-          <div class="fin-item"><div class="fi-name">Semana 1-2: Cardio moderado</div><div class="fi-detail">StairMaster nivel 6 · 15 min continuo · activa glúteos y quema</div></div>
-          <div class="fin-item"><div class="fi-name">Semana 3-4: HIIT treadmill</div><div class="fi-detail">30s sprint (8-9 km/h) / 45s caminata (4 km/h) · 12 rondas</div></div>
-          <div class="fin-item"><div class="fi-name">Semana 5+: HIIT máximo</div><div class="fi-detail">40s sprint máximo / 20s descanso · 15 rondas · EPOC elevado</div></div>
+          <div class="fin-item"><div class="fin-name">Semana 1-2: StairMaster</div><div class="fin-detail">Nivel 6 · 15 min continuo · activa glúteos y quema</div></div>
+          <div class="fin-item"><div class="fin-name">Semana 3-4: HIIT treadmill</div><div class="fin-detail">30s sprint 8-9 km/h / 45s caminata 4 km/h · 12 rondas</div></div>
+          <div class="fin-item"><div class="fin-name">Semana 5+: HIIT máximo</div><div class="fin-detail">40s sprint máximo / 20s descanso · 15 rondas · EPOC elevado</div></div>
         </div>
       </div>
     </div>
 
-  </div><!-- /detail-f -->
+  </div><!-- /detail -->
 
-  <div class="sec-title" style="margin-top:30px">📈 Progresión semanal</div>
+  <!-- PROGRESSION -->
+  <div class="sec-title" style="margin-top:32px">📈 Progresión mensual</div>
   <div class="prog-grid">
-    <div class="prog-card"><div class="wl">Semana 1-2</div><div class="wv">Técnica perfecta en supersets. Cardio moderado post-pesas. Prioridad: no lesionarse.</div></div>
-    <div class="prog-card"><div class="wl">Semana 3-4</div><div class="wv">Introducir HIIT real (30/30). Aumentar peso 1.25-2.5 kg en glúteos si la técnica es sólida.</div></div>
-    <div class="prog-card"><div class="wl">Semana 5-6</div><div class="wv">HIIT 40/20. Añadir 1 ronda extra en superset A de los días de glúteos.</div></div>
-    <div class="prog-card"><div class="wl">Semana 7-8</div><div class="wv">Reducir descansos a 30s en todos los supersets. HIIT máxima intensidad.</div></div>
-    <div class="prog-card"><div class="wl">Cada 4 semanas</div><div class="wv">Semana de descarga: eliminar finishers HIIT, mantener supersets al 70%.</div></div>
+    <div class="prog-card"><div class="pw">Semana 1-2</div><div class="pv">Técnica perfecta. HIIT = cardio moderado. No lesionarse.</div></div>
+    <div class="prog-card"><div class="pw">Semana 3-4</div><div class="pv">HIIT real 30/30. Aumentar peso 1.25-2.5 kg donde la técnica ya es sólida.</div></div>
+    <div class="prog-card"><div class="pw">Semana 5-6</div><div class="pv">HIIT 40/20. Añadir 1 ronda extra en supersets de glúteos.</div></div>
+    <div class="prog-card"><div class="pw">Semana 7-8</div><div class="pv">Reducir descansos a 30s en todos los supersets. HIIT máxima intensidad.</div></div>
+    <div class="prog-card"><div class="pw">Cada 4 semanas</div><div class="pv">Semana de descarga: eliminar finishers HIIT, mantener supersets al 70%.</div></div>
   </div>
 
-  <div class="sec-title">🥗 Nutrición ajustada — Mujer 65 kg con cardio integrado</div>
+  <!-- NUTRITION -->
+  <div class="sec-title">🥗 Nutrición — Mafe 65 kg con cardio integrado</div>
   <div class="nutr-grid">
-    <div class="nutr-card"><div class="nl">Calorías</div><div class="nv fc">~1,950</div><div class="nu">kcal/día · déficit -200</div></div>
-    <div class="nutr-card"><div class="nl">Proteína</div><div class="nv fc">104-130g</div><div class="nu">1.6-2.0g/kg · prioridad</div></div>
-    <div class="nutr-card"><div class="nl">Carbos</div><div class="nv fc">195-227g</div><div class="nu">3-3.5g/kg</div></div>
-    <div class="nutr-card"><div class="nl">Grasas</div><div class="nv fc">52-65g</div><div class="nu">0.8-1g/kg</div></div>
-    <div class="nutr-card"><div class="nl">Agua</div><div class="nv fc">3-3.5L</div><div class="nu">+750ml días con HIIT</div></div>
+    <div class="nutr-card"><div class="nl">Calorías</div><div class="nv">~1,950</div><div class="nu">kcal/día · déficit -200</div></div>
+    <div class="nutr-card"><div class="nl">Proteína</div><div class="nv">104-130g</div><div class="nu">1.6-2.0g/kg</div></div>
+    <div class="nutr-card"><div class="nl">Carbos</div><div class="nv">195-227g</div><div class="nu">3-3.5g/kg</div></div>
+    <div class="nutr-card"><div class="nl">Grasas</div><div class="nv">52-65g</div><div class="nu">0.8-1g/kg</div></div>
+    <div class="nutr-card"><div class="nl">Agua</div><div class="nv">3-3.5L</div><div class="nu">+750ml días HIIT</div></div>
   </div>
   <ul class="tips">
-    <li><span>🍚</span><span><strong>Pre-entreno (1.5h antes):</strong> Carbohidratos de absorción media + proteína. Ej: avena + yogur griego, o batata + atún. Sin esto el HIIT va a quemar músculo.</span></li>
-    <li><span>🥤</span><span><strong>Post-entreno (máx 45 min):</strong> Proteína + carbohidrato rápido. Ej: batido proteico + banana. Ventana anabólica crítica con supersets.</span></li>
-    <li><span>⚡</span><span><strong>Días de circuito (miércoles/viernes):</strong> Subir carbos +50g ese día. El gasto extra es real y el músculo necesita glucógeno para recuperarse.</span></li>
-    <li><span>😴</span><span><strong>Sueño 7-9h obligatorio:</strong> Con este volumen de entrenamiento, dormir poco sabotea recuperación muscular y aumenta cortisol — el enemigo de la tonificación.</span></li>
-    <li><span>💊</span><span><strong>Creatina 3g/día:</strong> Mejora rendimiento en HIIT y preserva músculo durante déficit calórico. 100% segura para mujeres.</span></li>
+    <li><span>🍚</span><span><strong>Pre-entreno (1.5h antes):</strong> Carbohidratos + proteína. Ej: avena + yogur griego, o batata + atún. Sin esto el HIIT quema músculo.</span></li>
+    <li><span>🥤</span><span><strong>Post-entreno (máx 45 min):</strong> Proteína + carbohidrato rápido. Ej: batido proteico + banana.</span></li>
+    <li><span>⚡</span><span><strong>Días de circuito (miércoles/viernes):</strong> Subir carbos +50g ese día. El gasto es real.</span></li>
+    <li><span>😴</span><span><strong>Sueño 7-9h obligatorio:</strong> Poco sueño → cortisol alto → sabotea tonificación.</span></li>
+    <li><span>💊</span><span><strong>Creatina 3g/día:</strong> Mejora rendimiento en HIIT y preserva músculo. 100% segura para mujeres.</span></li>
   </ul>
-</div><!-- /tab-female -->
+
+</div><!-- /main -->
+
+<footer>Rutina personalizada para Mafe 💜 · Principiante · 5 días/semana · Supersets + HIIT</footer>
 
 <script>
-  const DAY_TITLES = {
-    m:{1:'💪 Lunes — Pecho + Tríceps',2:'🔃 Martes — Espalda + Bíceps',3:'🦵 Miércoles — Piernas + Glúteos',4:'🎯 Jueves — Hombros + Core',5:'⚡ Viernes — Full Body Funcional'},
-    f:{1:'🍑 Lunes — Glúteos + Isquiotibiales',2:'🔃 Martes — Espalda + Hombros',3:'⚡ Miércoles — Full Body Circuito',4:'🦵 Jueves — Cuádriceps + Core',5:'🔥 Viernes — Glúteos + HIIT Máximo'}
+  const TITLES = {
+    1:'🍑 Lunes — Glúteos + Isquiotibiales',
+    2:'🔃 Martes — Espalda + Hombros',
+    3:'⚡ Miércoles — Full Body Circuito',
+    4:'🦵 Jueves — Cuádriceps + Core',
+    5:'🔥 Viernes — Glúteos + HIIT Máximo'
   };
-  const DAY_KCAL = {f:{1:'~380 kcal',2:'~340 kcal',3:'~430 kcal',4:'~360 kcal',5:'~450 kcal'}};
+  const KCAL = {1:'~380 kcal',2:'~340 kcal',3:'~430 kcal',4:'~360 kcal',5:'~450 kcal'};
 
-  function showDay(gender, dayNum, clickedCard) {
-    const tabEl = document.getElementById(gender==='m'?'tab-male':'tab-female');
-    tabEl.querySelectorAll('.day-card:not(.rest)').forEach(c=>c.classList.remove('active-day'));
-    clickedCard.classList.add('active-day');
-    document.querySelectorAll(`#detail-${gender} .day-section`).forEach(s=>s.style.display='none');
-    const target = document.getElementById(`${gender}-day-${dayNum}`);
-    if(target) target.style.display='block';
-    document.getElementById(`detail-${gender}-title`).textContent = DAY_TITLES[gender][dayNum];
-    if(gender==='f' && DAY_KCAL.f[dayNum]) document.getElementById('detail-f-kcal').textContent = '🔥 '+DAY_KCAL.f[dayNum];
-    document.getElementById(`hint-${gender}`).classList.add('hidden');
-    const detail = document.getElementById(`detail-${gender}`);
-    detail.classList.remove('visible');
-    void detail.offsetWidth;
-    detail.classList.add('visible');
-    detail.scrollIntoView({behavior:'smooth',block:'start'});
+  function showDay(n, card) {
+    if (card.classList.contains('active')) { closeDay(); return; }
+    document.querySelectorAll('.day-card:not(.rest)').forEach(c => c.classList.remove('active'));
+    card.classList.add('active');
+    document.querySelectorAll('.day-section').forEach(s => s.style.display = 'none');
+    document.getElementById('day-' + n).style.display = 'block';
+    document.getElementById('detail-title').textContent = TITLES[n];
+    document.getElementById('detail-kcal').textContent = '🔥 ' + KCAL[n];
+    document.getElementById('hint').classList.add('hidden');
+    const d = document.getElementById('detail');
+    d.classList.remove('visible');
+    void d.offsetWidth;
+    d.classList.add('visible');
+    d.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
-  function closeDay(gender) {
-    document.getElementById(`detail-${gender}`).classList.remove('visible');
-    document.getElementById(`hint-${gender}`).classList.remove('hidden');
-    const tabEl = document.getElementById(gender==='m'?'tab-male':'tab-female');
-    tabEl.querySelectorAll('.day-card:not(.rest)').forEach(c=>c.classList.remove('active-day'));
-  }
-
-  function switchTab(tab) {
-    document.querySelectorAll('.content').forEach(c=>c.classList.remove('active'));
-    document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
-    document.getElementById('tab-'+tab).classList.add('active');
-    document.querySelector('.tab-btn.'+(tab==='male'?'male':'female')).classList.add('active');
-    window.scrollTo({top:0,behavior:'smooth'});
+  function closeDay() {
+    document.getElementById('detail').classList.remove('visible');
+    document.getElementById('hint').classList.remove('hidden');
+    document.querySelectorAll('.day-card:not(.rest)').forEach(c => c.classList.remove('active'));
   }
 </script>
 </body>
